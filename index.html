@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en-IN"><head><meta charset="utf-8"><title>Rupee plan</title>
+<meta name="description" content="See what your money could buy in 20 years, in cups of chai. A free money learning site for India, in English and Hindi.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wdth,wght@75..125,400..800&display=swap">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box;min-width:0}
+body{margin:0;font:18px/1.5 "Anek Devanagari",system-ui,sans-serif;color:#1c1208;background:#06382f;overflow-x:clip}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}.in{max-width:1240px;margin:auto;display:grid;gap:22px}
+h1,h2{margin:0;font-weight:800;line-height:1.04;font-stretch:88%;text-wrap:balance}h1{font-size:clamp(34px,4.6vw,56px)}h2{font-size:clamp(30px,4vw,48px);max-width:22ch}
+p{margin:0;max-width:62ch}a{color:inherit}:focus-visible{outline:3px solid #ffb21a;outline-offset:3px}
+button,.go,input{font:inherit;color:inherit}button,.go{min-height:46px;padding:9px 18px;border:1.5px solid currentColor;border-radius:8px;background:none;cursor:pointer;text-decoration:none;display:inline-block}
+button[aria-pressed=true],.go{background:#ffb21a;color:#1c1208;border-color:#ffb21a;font-weight:700}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}label{display:grid;gap:2px;font-weight:600}
+input[type=range]{width:100%;height:44px;accent-color:#ffb21a;margin:0}input[type=text]{width:170px;min-height:46px;border:0;border-radius:8px;padding:6px 14px;background:#fff;color:#1c1208;font-weight:700}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center}.two>div{display:grid;gap:18px}
+canvas{display:block;width:100%}#tea{height:clamp(300px,56vw,600px)}#rang{aspect-ratio:1;max-width:600px;margin:auto}
+#hero{color:#fff;background:linear-gradient(#06382f 0 34%,#0c5a4a 34%)}#grow{background:#6b1f14;color:#fff3e0}#real{background:#ffc21a}#end{background:#0a2d6b;color:#fff}
+.big{font-size:clamp(28px,3.4vw,42px);font-weight:800;line-height:1.1;font-stretch:88%}.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.figs span{display:block;font-size:16px;font-weight:500}
+#bars{display:flex;height:240px;gap:3px}#bars button{flex:1;padding:0;border:0;min-height:0;border-radius:0;position:relative;background:none}#bars i{position:absolute;left:0;right:0;background:#1c1208}#bars i.dn{background:#c4124f}#bars .off i{opacity:.22}
+.res div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;margin-block:8px}.res b{white-space:nowrap}.res i{display:inline-block;height:34px;background:#1c1208;vertical-align:middle;margin-right:10px;border-radius:0 6px 6px 0}
+.board{background:#ffcd00;color:#111;border:6px solid #111;border-radius:6px;padding:14px 28px;text-align:center;font-weight:800;font-size:clamp(24px,4vw,44px);line-height:1.15;justify-self:start}
+footer{background:#051f1a;color:#d5e6df;font-size:15px}footer .in{gap:8px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.res div{grid-template-columns:104px minmax(0,1fr)}#bars{gap:2px;height:180px}.figs .big{font-size:23px}}
+</style></head><body>
+<section class="band" id="hero"><div class="in">
+<div class="row" style="justify-content:space-between"><b style="font-size:22px" data-hi="रुपया प्लान">Rupee plan</b><span class="row"><button id="lang">हिंदी</button><a class="go" href="plan.html" data-hi="मेरा प्लान बनाएँ">Make my plan</a></span></div>
+<div class="two"><div>
+<h1 id="h" aria-live="polite">What will your money buy later?</h1><p id="hp"></p>
+<label><span data-hi="आपका पैसा, ₹">Your money, ₹</span><input type="text" id="amt" value="1,500" inputmode="numeric"></label>
+<div class="row" id="where"></div>
+<label><span id="yl"></span><input type="range" id="yr" min="0" max="25" value="20"></label></div>
+<canvas id="tea" role="img" aria-label="Glasses of chai your money can buy"></canvas></div></div></section>
+<section class="band" id="grow"><div class="in two"><canvas id="rang" role="img" aria-label="A rangoli with one ring for each year of saving"></canvas><div>
+<h2 id="gh"></h2><p data-hi="हर घेरा एक साल है। सफ़ेद घेरे के अंदर आपका डाला पैसा है, बाहर सब बढ़त। ज़्यादातर बढ़त आख़िरी सालों में आती है।">Each ring is one year. Inside the white ring is the money you put in; everything outside is growth. Most of it comes in the last years.</p>
+<label><span id="ml"></span><input type="range" id="mo" min="1000" max="50000" step="1000" value="10000"></label><label><span id="gl"></span><input type="range" id="gy" min="3" max="40" value="30"></label>
+<div class="row" id="luck"></div><div class="figs" id="gf"></div><div><button id="save" data-hi="मेरी रंगोली सेव करें">Save my rangoli</button></div></div></div></section>
+<section class="band" id="real"><div class="in"><h2 id="rh"></h2><p data-hi="हर पट्टी भारत की 50 बड़ी कंपनियों का एक साल है, डिविडेंड समेत। गुलाबी साल में गिरावट हुई। शुरू करने का साल चुनने के लिए पट्टी दबाएँ।">Each bar is one real year for India’s 50 biggest companies, dividends included. Pink years fell. Tap a bar to choose the year you started.</p>
+<div id="bars"></div><p class="big" id="rs"></p><div class="res" id="res"></div>
+<p data-hi="2008 में बाज़ार अपने शिखर से 60% गिरा और वापस आने में 2 साल 10 महीने लगे। जो रुके रहे, उन्हें ही वापसी मिली।">In 2008 the market fell 60% from its peak and took 2 years 10 months to climb back. Only those who stayed got the recovery.</p></div></section>
+<section class="band" id="end"><div class="in"><div class="board">धीरे-धीरे अमीर<br>GET RICH SLOWLY</div><p style="font-size:21px" data-hi="महँगा लोन चुकाएँ। छह महीने का ख़र्च बैंक में रखें। टर्म और हेल्थ बीमा लें। फिर हर महीने कम फ़ीस वाले इंडेक्स फंड में डालें और हर साल बढ़ाएँ। “गारंटीड मुनाफ़े” वाले मैसेज से दूर रहें।">Clear costly loans. Keep six months of spending in the bank. Get term and health cover. Then put money in a low-cost index fund every month and raise it each year. Ignore every “guaranteed return” message.</p><div><a class="go" href="plan.html" data-hi="अपने आँकड़ों से देखें">See it with my own numbers</a></div></div></section>
+<footer class="band"><div class="in"><p data-hi="यह सीखने का मुफ़्त साधन है, निवेश की सलाह नहीं। हम SEBI में पंजीकृत सलाहकार नहीं हैं। आपके जवाब आपके ब्राउज़र में ही रहते हैं।">This is a free learning tool, not investment advice, and not from a SEBI-registered adviser. Your answers stay in your browser.</p>
+<p id="as"></p><p>Data: <a href="https://www.bajajamc.com/knowledge-centre/nifty-50-historical-returns">Nifty 50 with dividends, 2005–2025</a>, <a href="https://strota.in/nifty-50-returns">2000–2004 and market falls</a>, <a href="https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=23860">RBI gold prices</a>, <a href="https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG?locations=IN">World Bank price rise</a></p></div></footer>
+<script src="rules.js"></script><script src="engine.js"></script><script>
+{
+const $=i=>document.getElementById(i),A=RULES.assume,Q=ENGINE.quantile,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let hi=false;try{hi=(localStorage.getItem('rupee-lang')||navigator.language).startsWith('hi')}catch{}
+const L=(a,b)=>hi?b:a,n0=n=>Math.round(n).toLocaleString('en-IN'),rs=n=>n>=1e7?`₹${(n/1e7).toFixed(n>=1e8?1:2).replace(/\.?0+$/,'')} ${L('crore','करोड़')}`:n>=1e5?`₹${(n/1e5).toFixed(1).replace('.0','')} ${L('lakh','लाख')}`:'₹'+n0(n);
+const inf=1+A.inflation/100,one=k=>ENGINE.simulate({years:k==='eq'?40:25,mix:()=>({eq:k==='eq'?100:0,gold:k==='gold'?100:0,debt:0}),ret:{eq:A.equity/100,gold:A.gold/100,debt:.06},a:A}),EQ=one('eq'),GO=one('gold');
+const after=g=>g>1?1+(g-1)*(1-.125*1.04):g,W=[['cup',['Cupboard','अलमारी'],['left in a cupboard','अलमारी में रखे']],['fd',['Bank FD','बैंक FD'],['in a bank FD','FD में रखे']],['ppf',['PPF','PPF'],['in PPF','PPF में रखे']],['gold',['Gold','सोना'],['in gold','सोने में लगे']],['eq',['Share fund','शेयर फंड'],['in a share fund','शेयर फंड में लगे']]];
+let w='cup',luck=.5,from=2000;
+const val=(k,y,q)=>(k==='cup'?1:k==='fd'?(1+A.debt/100*.792)**y:k==='ppf'?1.071**y:after(Q((k==='eq'?EQ:GO).G[y],q)))/inf**y;
+/* chai */
+const S=96,cache={};
+function cup(l,pale){const k=l+'|'+pale;if(cache[k])return cache[k];const c=document.createElement('canvas');c.width=280;c.height=300;const x=c.getContext('2d');x.scale(2,2);const cx=62,t=22,b=126,R=42,B=30,ry=12;
+x.fillStyle='#04362b66';x.beginPath();x.ellipse(cx+16,b+4,R,11,0,0,7);x.fill();
+const body=()=>{x.beginPath();x.moveTo(cx-R,t);x.quadraticCurveTo(cx-B-2,b-40,cx-B,b);x.ellipse(cx,b,B,9,0,Math.PI,0,true);x.quadraticCurveTo(cx+B+2,b-40,cx+R,t);x.ellipse(cx,t,R,ry,0,0,Math.PI,true)};
+body();x.fillStyle='#d9fff31f';x.fill();if(l){const p=l/10*.84,y=b-(b-t)*p,h=B+(R-B)*p;x.save();body();x.clip();const g=x.createLinearGradient(20,0,104,0);(pale?['#f2d3a4','#dfb27a','#c4935a']:['#d9863a','#a8561c','#6d320e']).forEach((q,i)=>g.addColorStop(i/2,q));x.fillStyle=g;x.fillRect(0,y,130,150);x.beginPath();x.ellipse(cx,y,h,ry*.92,0,0,7);x.fillStyle=pale?'#fbe8c8':'#e0a063';x.fill();x.strokeStyle='#f8dcae';x.lineWidth=3;x.stroke();x.restore()}
+x.strokeStyle='#ffffff3d';x.lineWidth=2;for(let i=-3;i<4;i++){x.beginPath();x.moveTo(cx+i*11,82);x.lineTo(cx+i*8.6,b+4);x.stroke()}
+x.strokeStyle='#ffffffd9';x.lineWidth=2.4;x.beginPath();x.ellipse(cx,t,R,ry,0,0,7);x.stroke();x.strokeStyle='#ffffff8c';x.lineWidth=5;x.lineCap='round';x.beginPath();x.moveTo(cx-R+11,42);x.lineTo(cx-B+5,98);x.stroke();return cache[k]=c}
+let G=[],raf=0;
+function chai(){const money=Math.max(150,+$('amt').value.replace(/[^\d.]/g,'')||1500),y=+$('yr').value,cups=money/15,base=Math.min(100,Math.max(10,Math.round(cups))),mid=val(w,y,.5),lo=Math.min(mid,val(w,y,.1)),nm=Math.round(base*mid),nl=Math.round(base*lo),N=Math.max(base,nm),x=W.find(q=>q[0]===w)[2];
+$('h').textContent=L(`${rs(money)} ${x[0]} buys ${n0(cups)} chais today. In ${y} years, ${mid*cups<cups?'only ':'about '}${n0(cups*mid)}`,`${x[1]} ${rs(money)} से आज ${n0(cups)} चाय आती हैं। ${y} साल बाद ${mid<1?'सिर्फ़':'लगभग'} ${n0(cups*mid)}`);
+$('hp').textContent=w==='eq'||w==='gold'?L(`This one can swing. Dark glasses are a bad run (1 in 10): ${n0(cups*lo)} chais. Pale glasses show the middle result.`,`इसमें उतार-चढ़ाव है। गहरी चाय ख़राब दौर (10 में 1) है: ${n0(cups*lo)} चाय। हल्की चाय बीच का नतीजा है।`):L(`A ₹15 chai would cost about ₹${n0(15*inf**y)} by then, if prices rise ${A.inflation}% a year.`,`महंगाई ${A.inflation}% रही तो ₹15 की चाय तब लगभग ₹${n0(15*inf**y)} की होगी।`);
+$('yl').textContent=L(`${y} years from now`,`${y} साल बाद`);$('where').innerHTML=W.map(q=>`<button data-w="${q[0]}" aria-pressed="${q[0]===w}">${L(...q[1])}</button>`).join('');
+const c=$('tea'),D=Math.min(2,devicePixelRatio||1),cw=c.clientWidth,ch=c.clientHeight;if(c.width!==cw*D|0){c.width=cw*D;c.height=ch*D}
+let s=120,cols;for(;s>9;s--){cols=Math.floor((cw-s*.5)/(s*.98));if(cols>0&&(Math.ceil(N/cols)-1)*s*.72+s*1.55<=ch)break}
+const x0=(cw-(cols+.5)*s*.98)/2;for(let i=0;i<Math.max(N,G.length);i++){const r=i/cols|0,g=G[i]||(G[i]={x:cw/2,y:-60,s,l:0,a:0});g.tx=x0+(i%cols+(r%2)/2)*s*.98;g.ty=ch-s*1.55-r*s*.72;g.ts=s;g.tl=i<nm?10:0;g.p=i>=nl;g.ta=i<N?1:0}
+cancelAnimationFrame(raf);const f=()=>{const q=c.getContext('2d');q.setTransform(D,0,0,D,0,0);q.clearRect(0,0,cw,ch);let mv=0;for(let i=G.length;i--;){const g=G[i],e=still?1:.13;for(const k of['x','y','s','l','a']){const d=g['t'+k]-g[k];g[k]+=d*e;mv=Math.max(mv,Math.abs(d)*(k==='a'||k==='l'?9:1))}if(g.a<.02)continue;q.globalAlpha=g.a;q.drawImage(cup(Math.round(g.l),g.p),g.x,g.y,g.s*1.4,g.s*1.5)}G=G.filter(g=>g.ta||g.a>.02);if(mv>.4)raf=requestAnimationFrame(f)};f()}
+/* rangoli */
+const P=['#ffb21a','#e5267a','#fff7ea','#3fae49','#ff6b1a','#ffd93b','#2b7de0'];
+function draw(x,R0,V,put){const m=Math.max(...V,put),rad=v=>R0*Math.sqrt(v/m);let r0=0;V.forEach((v,i)=>{const r1=Math.max(r0,rad(v)),t=r1-r0,r=(r0+r1)/2,k=Math.max(8,Math.min(72,Math.round(6.283*r/Math.max(t,5)/1.1/4)*4)),a=P[i%7],b=P[(i+3)%7];if(t<.4)return;x.fillStyle=i%2?a:'#7d281b';x.beginPath();x.arc(0,0,r1,0,2*Math.PI);x.moveTo(r0,0);x.arc(0,0,r0,0,2*Math.PI,true);x.fill();x.fillStyle=i%2?b:a;for(let j=0;j<k;j++){x.save();x.rotate(j*6.2832/k);x.translate(0,-r);const s=t*.46,q=Math.min(s*1.1,3.1*r/k);x.beginPath();if(i%4===0){x.moveTo(0,s);x.quadraticCurveTo(-q*1.5,0,0,-s);x.quadraticCurveTo(q*1.5,0,0,s)}else if(i%4===1)x.arc(0,0,Math.min(s*.75,q),0,7);else if(i%4===2){x.moveTo(-q,s);x.lineTo(q,s);x.lineTo(0,-s)}else{x.moveTo(0,-s);x.lineTo(q,0);x.lineTo(0,s);x.lineTo(-q,0)}x.fill();x.restore()}r0=r1});
+let z=7;const u=()=>(z=z*16807%2147483647)/2147483647;x.fillStyle='#6b1f1488';for(let i=0;i<2600;i++){const a=u()*6.283,r=R0*Math.sqrt(u());x.fillRect(r*Math.cos(a),r*Math.sin(a),1.6,1.6)}
+x.strokeStyle='#fff';x.lineWidth=R0/60;x.beginPath();x.arc(0,0,rad(put),0,7);x.stroke()}
+let V=[],put=0;
+function grow(){const m=+$('mo').value,y=+$('gy').value;V=[];for(let i=1;i<=y;i++)V.push(m*Q(EQ.B[i],luck));put=m*12*y;const v=V.at(-1);
+$('gh').textContent=L(`${rs(m)} a month for ${y} years could become ${rs(v)}`,`हर महीने ${rs(m)}, ${y} साल तक: ${rs(v)} बन सकते हैं`);$('ml').textContent=L(`${rs(m)} a month`,`हर महीने ${rs(m)}`);$('gl').textContent=L(`${y} years`,`${y} साल`);
+$('luck').innerHTML=[[.1,'Bad luck','बुरी क़िस्मत'],[.5,'Middle','बीच का'],[.9,'Good luck','अच्छी क़िस्मत']].map(q=>`<button data-q="${q[0]}" aria-pressed="${q[0]===luck}">${L(q[1],q[2])}</button>`).join('');
+$('gf').innerHTML=[[rs(put),L('you put in','आपने डाले')],[rs(v),L('before tax','टैक्स से पहले')],[rs(v/inf**y),L('in today’s prices','आज की क़ीमतों में')]].map(q=>`<div><div class="big">${q[0]}</div><span>${q[1]}</span></div>`).join('');
+const c=$('rang'),D=Math.min(2,devicePixelRatio||1),s=c.clientWidth;c.width=c.height=s*D;const x=c.getContext('2d');x.scale(D,D);x.translate(s/2,s/2);draw(x,s*.485,V,put)}
+/* real years */
+const N=[-13.4,-15,5.3,76.6,13,39.3,41.9,56.8,-51.3,77.6,19.2,-23.8,29.4,8.1,32.9,-3,4.4,30.3,4.6,13.5,16.1,25.6,5.7,21.3,10.1,11.9],GD=[4473.6,4579.12,5332.36,5718.95,6145.38,6900.56,9240.32,9995.62,12889.74,15756.09,19227.08,25722.42,30163.93,29190.39,27414.55,26534.26,29665.28,29300.08,31193.41,37017.91,48723.22,47999.25,52730.77,60623.95,75841.87,118420.9],C=[4.01,3.78,4.3,3.81,3.77,4.25,5.8,6.37,8.35,10.88,11.99,8.91,9.48,10.02,6.67,4.91,4.95,3.33,3.94,3.73,6.62,5.13,6.7,5.65,4.95,2.4];
+function real(){const i0=from-2000;let e=0,g=0,c=0,n=0;for(let i=i0;i<26;i++){e=(e+1e4)*(1+N[i]/100);c=(c+1e4)*(1+C[i]/100);g+=1e4/GD[i];n++}g*=GD[25];
+$('rh').textContent=L(`₹10,000 every January since ${from} became ${rs(e)}`,`${from} से हर जनवरी ₹10,000 डालने पर ${rs(e)} बने`);$('rs').textContent=L(`You put in ${rs(n*1e4)} by the end of 2025`,`2025 के अंत तक आपने ${rs(n*1e4)} डाले`);
+$('bars').innerHTML=N.map((v,i)=>`<button data-y="${2000+i}" class="${i<i0?'off':''}" aria-label="${2000+i}: ${v}%" title="${2000+i}: ${v}%"><i class="${v<0?'dn':''}" style="${v<0?`top:60%;height:${-v*.77}%`:`bottom:40%;height:${v*.77}%`}"></i></button>`).join('');
+const m=Math.max(e,g,c);$('res').innerHTML=[[L('50 big companies','50 बड़ी कंपनियाँ'),e],[L('Gold','सोना'),g],[L('To match prices','महंगाई के बराबर'),c],[L('Cupboard','अलमारी'),n*1e4]].map(q=>`<div><span>${q[0]}</span><span><i style="width:${q[1]/m*62}%"></i><b>${rs(q[1])}</b></span></div>`).join('')}
+function all(){document.documentElement.lang=hi?'hi':'en-IN';$('lang').textContent=L('हिंदी','English');for(const e of document.querySelectorAll('[data-hi]')){e.dataset.en??=e.textContent;e.textContent=L(e.dataset.en,e.dataset.hi)}
+$('as').textContent=L(`Future figures assume share funds ${A.equity}% a year, gold ${A.gold}%, FD ${A.debt}% taxed at 20.8%, PPF 7.1% and price rise ${A.inflation}%. None of this is guaranteed. Past results use yearly data before tax and fees; gold uses RBI’s April to March averages.`,`आगे के आँकड़े मानते हैं: शेयर फंड ${A.equity}%, सोना ${A.gold}%, FD ${A.debt}% (20.8% टैक्स), PPF 7.1% और महंगाई ${A.inflation}%। कोई गारंटी नहीं। पुराने नतीजे टैक्स और फ़ीस से पहले के हैं; सोने में RBI का अप्रैल से मार्च का औसत है।`);chai();grow();real()}
+addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.w){w=d.w;chai();document.querySelector(`[data-w=${w}]`).focus()}else if(d.q){luck=+d.q;grow()}else if(d.y){from=+d.y;real()}else if(b.id==='lang'){hi=!hi;try{localStorage.setItem('rupee-lang',hi?'hi':'en')}catch{}all()}else if(b.id==='save'){const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');x.fillStyle='#6b1f14';x.fillRect(0,0,1080,1350);x.save();x.translate(540,520);draw(x,470,V,put);x.restore();x.fillStyle='#fff';x.textAlign='center';x.font='800 54px "Anek Devanagari"';x.fillText($('gh').textContent,540,1110,1000);x.font='500 32px "Anek Devanagari"';x.fillText(L('Rupee plan. Assumes 11% a year, not guaranteed.','रुपया प्लान। 11% सालाना माना है, गारंटी नहीं।'),540,1180,1000);const a=document.createElement('a');a.download='my-rangoli.png';a.href=c.toDataURL();a.click()}});
+$('amt').oninput=$('yr').oninput=chai;$('mo').oninput=$('gy').oninput=grow;let z;addEventListener('resize',()=>{clearTimeout(z);z=setTimeout(()=>{chai();grow()},150)});all();
+}
+</script></body></html>

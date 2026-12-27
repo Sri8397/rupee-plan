@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<title>Rupee plan</title>
+<meta name="claude:search" content="A free money learning tool for Indian households, in English and Hindi. A person answers six questions, adds goals, and sees what to do first, how much to save each month for each goal, which tax regime costs less, and what common savings options leave after tax and price rise. Deep green header with a savings chart, plain sections below. Also called a goal planner, SIP calculator or robo-advisor prototype.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1f1b);--ink:light-dark(#10211d,#eaf3ee);--mute:light-dark(#53655f,#a3b8b0);--line:light-dark(#d5dfda,#26423b);--field:light-dark(#fff,#122b25);--tint:light-dark(#f1f8e4,#12302a);--deep:#00463c;--lime:#e6f5c8;--coral:light-dark(#c93a24,#ff8f7d);--act:light-dark(#00594c,#bfe3a8);--on-act:light-dark(#fff,#0c1f1b);
+--eq:light-dark(#00846f,#00a888);--debt:light-dark(#4a6fe3,#6f8ff0);--gold:light-dark(#e39a00,#d28e05);--on-eq:light-dark(#fff,#08110f);--on-debt:light-dark(#fff,#08110f);--on-gold:#1a1300}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Hind,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+h1,h2,h3{font-family:"Inter Tight",Inter,Hind,system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,4.4vw,50px);line-height:1.05;max-width:24ch}
+h2{font-size:clamp(25px,3vw,34px)}h3{font-size:18px;line-height:1.3}
+p{margin:0;max-width:70ch}.mute{color:var(--mute)}small,.small{font-size:14px}
+section{border-top:1px solid var(--line)}section .in{display:grid;gap:24px}
+a{color:inherit}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button,select,input{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:6px;background:transparent;cursor:pointer}
+button:hover{background:var(--tint)}button:disabled{opacity:.45;cursor:default}
+.scroll{overflow-x:auto;display:flex;gap:8px}.scroll>*{flex:none}
+
+header{background:var(--deep);color:#fff}
+header .in{display:grid;gap:20px}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.tag{display:block}.top b{font:700 20px "Inter Tight",Inter,Hind,sans-serif}.top div{display:flex;gap:8px}
+header button{border-color:#ffffff55}header button:hover{background:#ffffff1c}
+header button[aria-pressed=true]{background:var(--lime);color:#00332b;border-color:var(--lime);font-weight:600}
+header .mute{color:#c4dcd3}
+#fan{display:block;width:100%;height:clamp(230px,34vw,340px);touch-action:pan-y}
+#fan text{fill:#d9ebe3;font:13px Inter,sans-serif}
+.plot{position:relative}
+#tip{position:absolute;top:0;pointer-events:none;background:#fff;color:#10211d;border-radius:6px;padding:8px 12px;font-size:14px;line-height:1.45;white-space:nowrap;box-shadow:0 4px 18px #0005}
+#tip b{font-size:16px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #ffffff55}
+.figs div{padding:14px 16px 0 0}.figs dt{font-size:14px;color:#c4dcd3}.figs dd{margin:0;font:700 clamp(20px,2.4vw,28px)/1.2 "Inter Tight",Inter,Hind,sans-serif}.figs dl{margin:0}.figs span{display:block;font:400 14px/1.4 Inter,sans-serif;color:#c4dcd3}
+nav{border-bottom:1px solid var(--line);padding:6px max(5vw,16px)}nav a{padding:10px 12px 10px 0;text-decoration:none;font-weight:500;font-size:15px}nav a:hover{text-decoration:underline}
+
+.groups{align-items:start;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px 32px}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:12px;align-content:start}
+legend{font:600 18px "Inter Tight",Inter,Hind,sans-serif;padding:0;margin-bottom:10px}
+label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+input,select{width:100%;min-height:44px;border:1px solid light-dark(#8fa39b,#4b6b61);border-radius:6px;background:var(--field);color:var(--ink);padding:8px 10px;font-size:16px}
+label.tick{display:flex;align-items:center;gap:10px;min-height:44px}label.tick input{width:22px;min-height:22px;accent-color:var(--eq)}
+input[aria-invalid=true]{border-color:var(--coral);border-width:2px}
+.err{color:var(--coral);font-size:13px}.err:empty{display:none}
+
+.goal{display:grid;gap:14px;padding:20px 0;border-top:1px solid var(--line)}
+.goal .edit{display:grid;grid-template-columns:2fr 1.3fr .8fr .8fr 1.3fr auto;gap:12px;align-items:end}
+.goal .btns{display:flex;gap:6px}.goal .btns button{min-width:44px;padding:8px}
+.goal .out{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px 32px;align-items:center}
+.big{font:700 24px/1.2 "Inter Tight",Inter,Hind,sans-serif}
+.mix{display:flex;gap:2px;height:28px}.mix i{border-radius:4px;font:600 13px/28px Inter,sans-serif;padding-left:8px;overflow:visible;white-space:nowrap}
+.mix .eq,.key .eq::before{background:var(--eq)}.mix .debt,.key .debt::before{background:var(--debt)}.mix .gold,.key .gold::before{background:var(--gold)}
+.mix .eq{color:var(--on-eq)}.mix .debt{color:var(--on-debt)}.mix .gold{color:var(--on-gold)}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px}.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+.warn{color:var(--coral);font-weight:600}
+[hidden]{display:none!important}#stale{background:#ffe9b8;color:#2b2000;padding:14px max(5vw,16px)}#stale p{max-width:1240px;margin:auto}
+header .scroll,nav.scroll{scrollbar-width:none}:lang(hi) h1{line-height:1.25}:lang(hi) h2,:lang(hi) h3{line-height:1.4}
+header button.own{background:#fff;color:#00332b;border-color:#fff;font-weight:600}header button.own:hover{background:var(--lime)}
+.more{border:1px solid var(--line);border-radius:8px;padding:4px 16px}.more[open]{padding-bottom:20px}.more>div,.more>fieldset{margin-top:12px}
+dl.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 40px;margin:0}.words div{border-top:1px solid var(--line);padding:14px 0}.words dt{font-weight:600}.words dd{margin:2px 0 0;color:var(--mute);font-size:15px}
+
+ol.steps{list-style:none;margin:0;padding:0;display:grid}
+.steps li{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:4px 24px;padding:16px 0;border-top:1px solid var(--line);align-items:baseline}
+.steps time,.steps .when{font-weight:600}.steps p{color:var(--mute);font-size:15px}.steps .amt{font:700 20px "Inter Tight",Inter,Hind,sans-serif;text-align:right}
+
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px;align-items:start}
+.bars{display:grid;gap:14px}.bars .row{display:grid;gap:5px}.bars .lab{display:flex;justify-content:space-between;gap:12px}
+.track{position:relative;height:20px}.track i{position:absolute;inset:0 auto 0 0;background:var(--eq);border-radius:0 4px 4px 0;min-width:2px}.track i.ghost{background:var(--line)}
+.keep .row{grid-template-columns:minmax(0,220px) minmax(0,1fr) 62px 92px;align-items:center;gap:4px 16px;display:grid}
+.keep .row+.row{border-top:1px solid var(--line);padding-top:12px}.keep small{display:block;color:var(--mute)}
+.keep .track::after{content:"";position:absolute;left:var(--inf);top:-8px;bottom:-8px;border-left:1.5px dashed var(--mute)}
+.keep .n{text-align:right;font-variant-numeric:tabular-nums}.keep .n b{font-size:18px}
+.strats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 40px}
+.strats article{border-top:1px solid var(--line);padding:18px 0;display:grid;gap:6px;align-content:start}
+.strats .st{font-size:14px;font-weight:600;color:var(--mute)}.strats .now{color:var(--act)}
+.strats .val{font:700 22px/1.2 "Inter Tight",Inter,Hind,sans-serif}.strats p{font-size:15px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}td,th{text-align:right;padding:7px 8px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500}summary::before{content:"+";width:22px;font-size:20px}details[open]>summary::before{content:"–"}
+header table{color:#fff}header td,header th{border-color:#ffffff33}
+ul.src{columns:2;column-gap:48px;padding-left:18px;margin:0;font-size:14px}ul.src li{break-inside:avoid;margin-bottom:8px}
+footer{background:var(--deep);color:#fff}footer p{max-width:85ch}
+@media(max-width:860px){.goal .edit{grid-template-columns:repeat(4,minmax(0,1fr))}.goal .edit>:first-child,.goal .btns{grid-column:1/-1}.goal .edit>.wide{grid-column:span 2}}
+@media(max-width:640px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.goal .out,.two{grid-template-columns:minmax(0,1fr)}.steps li{grid-template-columns:minmax(0,1fr) auto}.steps li>div{grid-column:1/-1}.steps .amt{grid-row:1;grid-column:2}
+.goal .edit{grid-template-columns:repeat(2,minmax(0,1fr))}.goal .edit>.wide{grid-column:auto}.keep .row{grid-template-columns:minmax(0,1fr) 62px 88px}.keep .track{grid-row:2;grid-column:1/-1}.keep .row>span:empty{display:none}ul.src{columns:1}}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+  <div class="top"><span><a href="index.html" style="text-decoration:none"><b data-hi="रुपया प्लान">Rupee plan</b></a><span class="mute small tag" data-hi="सीखने का मुफ़्त साधन, सलाह नहीं">A free learning tool, not advice</span></span><div><button id="lang" type="button" lang="hi">हिंदी</button><button id="undo" type="button" disabled data-hi="वापस लें">Undo</button><button id="copy" type="button" data-hi="प्लान कॉपी करें">Copy plan</button></div></div>
+  <div class="scroll" id="presets" role="group" aria-label="Own numbers or an example"></div>
+  <h1 id="find" aria-live="polite">Working out the plan</h1>
+  <p class="mute small" id="note"></p>
+  <div>
+    <div class="scroll" id="tabs" role="group" aria-label="Goal shown in the chart"></div>
+    <p class="small" id="cap" style="margin-block:12px 4px"></p>
+    <div class="plot"><svg id="fan" tabindex="0" role="img" aria-label="How savings could grow"></svg><div id="tip" hidden></div></div>
+    <details><summary data-hi="यही जानकारी तालिका में">See this as a table</summary><div class="scroll" id="fantable" style="display:block"></div></details>
+  </div>
+  <div class="figs" id="figs"></div>
+</div></header>
+
+<nav class="scroll" aria-label="Sections"><a href="#numbers" data-hi="आपका पैसा">Your money</a><a href="#goals" data-hi="लक्ष्य">Goals</a><a href="#order" data-hi="क्रम">Order</a><a href="#tax" data-hi="टैक्स">Tax</a><a href="#keep" data-hi="पैसा कहाँ बढ़ता है">Where money grows</a><a href="#strategies" data-hi="रणनीतियाँ">Strategies</a><a href="#words" data-hi="शब्दों का मतलब">Money words</a></nav>
+
+<main>
+<div id="stale" hidden><p></p></div>
+<section class="band" id="numbers"><div class="in">
+  <div><h2 data-hi="छह आसान सवाल">Six easy questions</h2><p class="mute" data-hi="रक़म जैसे चाहें लिखें: 50000, 1.5 लाख या 2 करोड़। यह जानकारी आपके इसी ब्राउज़र में रहती है।">Write amounts any way you like: 50000, 1.5 lakh or 2 cr. Your answers stay in this browser.</p></div>
+  <div class="groups" id="quick"></div>
+  <details class="more"><summary data-hi="और जानकारी दें, प्लान और सही बनेगा (ज़रूरी नहीं)">Add more details for a closer plan (optional)</summary><div class="groups" id="form"></div></details>
+  <div><button id="clear" type="button">Clear my answers</button></div>
+</div></section>
+
+<section class="band" id="goals"><div class="in">
+  <div><h2 data-hi="आप किसके लिए बचा रहे हैं?">What are you saving for?</h2><p class="mute" data-hi="सबसे ज़रूरी लक्ष्य सबसे ऊपर रखें। पैसा पहले उसी को मिलता है। हर महीने की रक़म SIP से जा सकती है, यानी हर महीने अपने आप जमा होने वाली तय रक़म।">Put the most important goal at the top. It gets money first. The monthly amount can go in by SIP, a fixed sum invested automatically each month.</p></div>
+  <div class="key"><span class="eq" data-hi="शेयर फंड: ज़्यादा बढ़त, ज़्यादा उतार-चढ़ाव">Share funds: more growth, more ups and downs</span><span class="debt" data-hi="स्थिर बचत: FD, PPF, EPF">Steady savings: FD, PPF, EPF</span><span class="gold" data-hi="सोना">Gold</span></div>
+  <div id="goalrows"></div>
+  <div><button id="add" type="button" data-hi="लक्ष्य जोड़ें">Add a goal</button></div>
+</div></section>
+
+<section class="band" id="order"><div class="in">
+  <div><h2 data-hi="किस क्रम में करना समझदारी है">A sensible order to follow</h2><p class="mute" data-hi="यह आम नियमों पर बना क्रम है। एक क़दम पूरा हो, फिर अगला।">This order follows common money rules. One step is finished before the next begins.</p></div>
+  <ol class="steps" id="steps"></ol>
+</div></section>
+
+<section class="band" id="tax"><div class="in">
+  <div><h2 id="taxhead"></h2><p class="mute" data-hi="भारत में आयकर निकालने के दो तरीक़े हैं। नए में दरें कम हैं। पुराने में बचत, किराया और बीमा घटा सकते हैं।">India has two ways to work out income tax. The new one has lower rates. The old one lets you subtract savings, rent and insurance.</p></div>
+  <div class="bars" id="taxbars"></div>
+  <p id="taxnote"></p>
+  <details class="more"><summary data-hi="अपनी आय और कटौतियाँ भरें">Enter your income and deductions</summary><div class="groups" id="taxform"></div></details>
+</div></section>
+
+<section class="band" id="keep"><div class="in">
+  <div><h2 id="keephead"></h2><p class="mute" id="keepnote"></p></div>
+  <div class="bars keep" id="keepbars"></div>
+</div></section>
+
+<section class="band" id="strategies"><div class="in">
+  <div><h2 id="strathead"></h2><p class="mute" data-hi="ये ख़र्च, टैक्स या बेकार का जोखिम घटाती हैं। किसी में भी यह अंदाज़ा नहीं लगाना पड़ता कि कौन सा शेयर बढ़ेगा।">Each one cuts cost, tax or needless risk. None of them needs you to guess which share will rise.</p></div>
+  <div class="strats" id="strats"></div>
+  <details class="more"><summary id="restsum"></summary><div class="strats" id="rest"></div></details>
+  <p data-hi="फ़्यूचर्स और ऑप्शंस (F&amp;O) जानबूझकर शामिल नहीं हैं। SEBI के अध्ययन में 2025-26 में लगभग 88% आम ट्रेडरों को नुक़सान हुआ।">Futures and options (F&amp;O) are left out on purpose. A SEBI study found that about 88% of individual traders lost money on them in 2025-26.</p>
+</div></section>
+
+<section class="band" id="words"><div class="in"><h2 data-hi="पैसों के शब्द, आसान भाषा में">Money words made simple</h2><dl class="words" id="wordlist"></dl></div></section>
+
+<section class="band" id="assumptions"><div class="in">
+  <div><h2 data-hi="यह हिसाब कैसे लगता है">How this is worked out</h2><p class="mute" data-hi="आगे कितना मुनाफ़ा होगा, कोई नहीं जानता। शेयर और सोने के लिए यहाँ पिछले लंबे समय के औसत से कम दर मानी गई है।">Nobody knows future returns. For shares and gold, this uses rates below their recent long-run averages.</p></div>
+  <details class="more"><summary data-hi="ब्याज, महंगाई और भरोसे का स्तर बदलें">Change returns, price rise and how sure to be</summary><div class="groups" id="assume"></div></details>
+  <div class="two">
+    <div><h3 data-hi="तरीक़ा">The method</h3><ul class="small" id="method"></ul></div>
+    <div><h3 data-hi="जो यह नहीं देख सकता">What it cannot see</h3><ul class="small" id="limits"></ul></div>
+  </div>
+  <details class="more"><summary id="asof"></summary><ul class="src" id="src"></ul></details>
+</div></section>
+</main>
+<footer class="band"><div class="in"><p data-hi="यह पैसों के बारे में सीखने का मुफ़्त साधन है। यह निवेश की सलाह नहीं है, किसी ख़ास स्कीम को ख़रीदने को नहीं कहता, और SEBI में पंजीकृत सलाहकार की ओर से नहीं है। अपनी स्थिति पर सलाह के लिए SEBI की वेबसाइट पर दर्ज सलाहकार से बात करें।">This is a free tool for learning about money. It is not investment advice, it names no schemes to buy, and it does not come from a SEBI-registered adviser. For advice on your own situation, talk to an adviser listed on SEBI’s website.</p></div></footer>
+
+<script src="rules.js"></script>
+<script src="engine.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id), KEY = 'rupee-plan-v2', NOW = new Date(), E = ENGINE;
+let S = { lang: /^hi\b/i.test(navigator.language || '') ? 'hi' : 'en' }, R, past = [];
+const L = (en, hi) => S.lang === 'hi' ? hi : en, tx = l => Array.isArray(l) ? L(...l) : l;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
+const cut = (n, d) => n.toLocaleString('en-IN', { maximumFractionDigits: d });
+const rs = n => { const a = Math.abs(n); return a >= 9.995e6 ? `₹${cut(n / 1e7, a >= 1e8 ? 1 : 2)} ${L('crore', 'करोड़')}` : a >= 99500 ? `₹${cut(n / 1e5, a >= 1e6 ? 1 : 2)} ${L('lakh', 'लाख')}` : inr(a >= 1000 ? Math.round(n / 100) * 100 : n); };
+const axis = n => n >= 1e7 ? `₹${cut(n / 1e7, 1)} ${L('cr', 'करोड़')}` : n >= 1e5 ? `₹${cut(n / 1e5, 1)} ${L('lakh', 'लाख')}` : inr(n);
+const pct = (n, d = 1) => (n * 100).toFixed(d).replace(/\.0$/, '').replace('-', '−') + '%';
+const monthAt = m => new Date(NOW.getFullYear(), NOW.getMonth() + m, 1).toLocaleDateString(L('en-IN', 'hi-IN'), { month: 'short', year: 'numeric' });
+const years = n => L(`${n} year${n === 1 ? '' : 's'}`, `${n} साल`), moreYears = n => L(`${n} more year${n === 1 ? '' : 's'}`, `${n} साल और`);
+const odds = c => { const n = Math.round(c * 100); return c > .99 ? L('better than 99 in 100', '100 में 99 से ज़्यादा') : c < .01 ? L('less than 1 in 100', '100 में 1 से कम') : n % 10 ? L(`about ${n} in 100`, `100 में से लगभग ${n}`) : L(`about ${n / 10} in 10`, `10 में से लगभग ${n / 10}`); };
+
+/* ---------- Questions: labels are [English, Hindi] ---------- */
+const rupee = (k, l, max = 1e10, h) => ({ k, l, t: 'inr', min: 0, max, h }), num = (k, l, min, max, h) => ({ k, l, t: 'num', min, max, h }), pick = (k, l, o) => ({ k, l, t: 'pick', o });
+const QUICK = [
+  num('age', ['How old are you?', 'आपकी उम्र कितनी है?'], 18, 89),
+  rupee('takeHome', ['Money you get each month', 'हर महीने हाथ में कितना पैसा आता है?'], 1e8, ['After tax and PF are cut', 'टैक्स और PF कटने के बाद']),
+  rupee('spend', ['Money you spend each month', 'हर महीने कितना ख़र्च होता है?'], 1e8, ['Include rent, EMIs and school fees', 'किराया, EMI और स्कूल फ़ीस भी जोड़ें']),
+  rupee('cash', ['Money in the bank now', 'अभी बैंक में कितना पैसा है?'], 1e10, ['Savings account and FDs', 'बचत खाता और FD']),
+  rupee('debt', ['Card or personal loan left to pay', 'क्रेडिट कार्ड या पर्सनल लोन कितना बाक़ी है?'], 1e10, ['Leave out your home loan', 'होम लोन न जोड़ें']),
+  num('debtRate', ['Yearly interest on that loan, %', 'उस लोन पर सालाना ब्याज, %'], 0, 60, ['Credit cards often charge 36% or more', 'क्रेडिट कार्ड पर अक्सर 36% या ज़्यादा लगता है']),
+  { k: 'incomeRises', l: ['My pension or rent goes up with prices each year', 'मेरी पेंशन या किराया हर साल महंगाई के साथ बढ़ता है'], t: 'tick' },
+  pick('risk', ['If ₹1 lakh became ₹70,000 in a bad year, you would', 'बुरे साल में ₹1 लाख घटकर ₹70,000 रह जाए, तो आप'], [['sell', ['Take it all out', 'सारा पैसा निकाल लेंगे']], ['some', ['Take some out', 'कुछ पैसा निकाल लेंगे']], ['hold', ['Leave it and wait', 'रुकेंगे और इंतज़ार करेंगे']], ['buy', ['Put in more', 'और पैसा लगाएँगे']]])
+];
+const FORM = [
+  [['Work and family', 'काम और परिवार'], [pick('work', ['Your work', 'आपका काम'], [['salaried', ['Job with a salary', 'नौकरी']], ['self', ['Own business or freelance', 'अपना काम या व्यापार']], ['pension', ['On a pension', 'पेंशन पर']]]), num('dependants', ['People who depend on your income', 'आपकी कमाई पर कितने लोग निर्भर हैं?'], 0, 12), num('retireAge', ['Age you want to stop working', 'किस उम्र में काम छोड़ना चाहते हैं?'], 40, 80), { k: 'girl', l: ['I have a daughter under 10', 'मेरी 10 साल से छोटी बेटी है'], t: 'tick' }]],
+  [['Retirement savings so far', 'रिटायरमेंट के लिए अब तक की बचत'], [rupee('retireSaved', ['EPF, PPF, NPS and funds in total', 'EPF, PPF, NPS और फंड, कुल मिलाकर']), rupee('pfMonthly', ['PF and NPS added each month', 'हर महीने PF और NPS में जमा'], 1e7, ['Your share plus your employer’s', 'आपका और कंपनी का हिस्सा']), num('stepUp', ['Raise savings each year by, %', 'हर साल बचत कितने % बढ़ाएँगे?'], 0, 20)]],
+  [['Insurance you have', 'आपका बीमा'], [rupee('termCover', ['Term life cover', 'टर्म लाइफ़ कवर'], 1e10, ['What your family would receive', 'परिवार को मिलने वाली रक़म']), rupee('healthCover', ['Health cover for the family', 'परिवार का हेल्थ कवर'])]]
+];
+const TAXFORM = [rupee('gross', ['Yearly income before tax', 'टैक्स से पहले सालाना आय'], 1e10, ['Estimated from your monthly money until you change it', 'जब तक आप न बदलें, महीने की कमाई से अंदाज़ा']), rupee('c80', ['EPF, PPF, ELSS and similar', 'EPF, PPF, ELSS वग़ैरह'], 1e10, ['Counts up to ₹1.5 lakh', '₹1.5 लाख तक गिना जाता है']), rupee('nps', ['Your own extra NPS', 'आपका अपना अतिरिक्त NPS'], 1e10, ['Counts up to ₹50,000', '₹50,000 तक गिना जाता है']), rupee('health80d', ['Health insurance premium', 'हेल्थ बीमा का प्रीमियम'], 1e5), rupee('hra', ['Rent benefit (HRA)', 'किराए की छूट (HRA)']), rupee('homeLoan', ['Home-loan interest', 'होम लोन का ब्याज'], 1e10, ['Counts up to ₹2 lakh', '₹2 लाख तक गिना जाता है'])];
+const ASSUME = [
+  [['Yearly growth before tax', 'टैक्स से पहले सालाना बढ़त'], [num('equity', ['Share funds after fees, %', 'फ़ीस के बाद शेयर फंड, %'], 4, 18), num('debt', ['Bank FD, %', 'बैंक FD, %'], 2, 12), num('gold', ['Gold, %', 'सोना, %'], 0, 15)]],
+  [['Cost of living', 'घर का ख़र्च'], [num('inflation', ['Prices rise each year by, %', 'महंगाई हर साल, %'], 2, 12), { ...num('retirePct', ['Spending after retirement, % of today’s', 'रिटायरमेंट के बाद ख़र्च, आज का कितने %'], 30, 150), on: 'profile' }, num('planToAge', ['Money should last to age', 'पैसा किस उम्र तक चले'], 75, 100)]],
+  [['How sure to be', 'कितना पक्का रहना है'], [pick('confidence', ['Chance of reaching each goal', 'हर लक्ष्य तक पहुँचने की संभावना'], [['50', ['5 in 10: save less', '10 में 5: कम बचत']], ['70', ['7 in 10', '10 में 7']], ['80', ['8 in 10', '10 में 8']], ['90', ['9 in 10: save more', '10 में 9: ज़्यादा बचत']]])]]
+];
+
+/* ---------- Examples. Goal names follow the language until someone edits them. ---------- */
+const NAMES = { ret: ['Retirement', 'रिटायरमेंट'], masters: ['Master’s degree', 'मास्टर डिग्री'], daughter: ['Daughter’s degree', 'बेटी की पढ़ाई'], home: ['Home down payment', 'घर का डाउन पेमेंट'], son: ['Son’s college', 'बेटे का कॉलेज'], wedding: ['Daughter’s wedding', 'बेटी की शादी'], fresh: ['New goal', 'नया लक्ष्य'] };
+const gname = g => { const x = S.goals.find(y => y.id === g.id) || g; return x.nk ? tx(NAMES[x.nk]) : x.name; };
+const P = o => ({ age: 34, retireAge: 60, work: 'salaried', dependants: 0, girl: false, gross: 24e5, takeHome: 150000, spend: 95000, stepUp: 8, risk: 'hold', cash: 3.5e5, retireSaved: 14e5, pfMonthly: 18000, debt: 0, debtRate: 0, termCover: 0, healthCover: 5e5, c80: 1.5e5, nps: 0, health80d: 25000, hra: 0, homeLoan: 0, retirePct: 75, ...o });
+const ret = { id: 'ret', type: 'retire', nk: 'ret', name: 'Retirement' }, goal = (id, nk, cost, years, inflation, saved) => ({ id, type: 'goal', nk, name: NAMES[nk][0], cost, years, inflation, saved });
+const PRESETS = {
+  mine: [['Use my own numbers', 'अपनी जानकारी भरें'], P({ age: 30, gross: 6e5, takeHome: 50000, spend: 35000, cash: 50000, retireSaved: 0, pfMonthly: 0, healthCover: 0, c80: 0, health80d: 0 }), [ret]],
+  job: [['First job, 24', 'पहली नौकरी, 24'], P({ age: 24, gross: 8e5, takeHome: 58000, spend: 38000, cash: 40000, debt: 45000, debtRate: 36, retireSaved: 30000, pfMonthly: 4800, health80d: 0, c80: 30000, stepUp: 10, risk: 'buy', healthCover: 3e5 }), [ret, goal('g1', 'masters', 8e5, 4, 8, 0)]],
+  family: [['Young family, 34', 'छोटा परिवार, 34'], P({ dependants: 2, girl: true, hra: 2.4e5 }), [goal('g1', 'daughter', 25e5, 14, 9, 3e5), ret, goal('g2', 'home', 30e5, 6, 6, 6e5)]],
+  shop: [['Business owner, 42', 'अपना व्यापार, 42'], P({ age: 42, work: 'self', dependants: 3, gross: 18e5, takeHome: 125000, spend: 80000, cash: 6e5, debt: 3e5, debtRate: 16, retireSaved: 9e5, pfMonthly: 0, termCover: 5e6, healthCover: 10e5, risk: 'some', c80: 1e5 }), [goal('g1', 'son', 15e5, 8, 9, 2e5), ret]],
+  late: [['Retiring soon, 55', 'रिटायरमेंट पास, 55'], P({ age: 55, dependants: 1, gross: 36e5, takeHome: 210000, spend: 110000, cash: 12e5, retireSaved: 1.6e7, pfMonthly: 45000, stepUp: 5, risk: 'some', termCover: 1e7, healthCover: 15e5 }), [ret, goal('g1', 'wedding', 20e5, 3, 6, 8e5)]],
+  retired: [['Retired, 66', 'रिटायर्ड, 66'], P({ age: 66, work: 'pension', dependants: 1, gross: 9e5, takeHome: 35000, spend: 72000, cash: 9e5, retireSaved: 1.4e7, pfMonthly: 0, stepUp: 0, risk: 'some', healthCover: 10e5, c80: 0, health80d: 50000, retirePct: 100 }), []]
+};
+const fresh = k => ({ v: 2, lang: S.lang, preset: k, grossSet: false, sel: PRESETS[k][2][0]?.id || 'draw', profile: { ...PRESETS[k][1] }, goals: PRESETS[k][2].map(g => ({ ...g })), assume: (({ equity, debt, gold, inflation, planToAge, confidence }) => ({ equity, debt, gold, inflation, planToAge, confidence }))(RULES.assume) });
+const load = () => { try { const s = JSON.parse(localStorage.getItem(KEY)); return s?.v === 2 && s.profile && Array.isArray(s.goals) ? s : null; } catch { return null; } };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+const mark = () => { const j = JSON.stringify(S); if (past.at(-1) !== j) past.push(j); if (past.length > 60) past.shift(); $('undo').disabled = !past.length; };
+const guessGross = p => { const base = p.takeHome * 12 + (p.work === 'salaried' ? p.pfMonthly * 6 : 0); let g = base; for (let i = 0; i < 40; i++) g = base + E.incomeTax({ ...p, gross: g }).new.tax; return Math.round(g / 1000) * 1000; };
+
+/* ---------- Inputs ---------- */
+const UNIT = [[/^(k|हज)/, 1e3], [/^(l|लाख)/, 1e5], [/^(c|करोड)/, 1e7]];
+const parse = (txt, t) => { const m = String(txt).toLowerCase().normalize('NFC').replace(/[₹,\s]/g, '').match(/^(\d*\.?\d+)(k|l|lakhs?|lacs?|cr|crores?|हज\u093c?ार|लाख|करोड\u093c?)?%?$/); if (!m) return NaN; if (m[2] && t !== 'inr') return NaN; return +m[1] * (m[2] ? UNIT.find(([r]) => r.test(m[2]))[1] : 1); };
+const show = (v, t) => t === 'inr' ? Math.round(v).toLocaleString('en-IN') : String(v);
+const field = (f, scope, v, cls = '') => {
+  const id = `${scope}-${f.k}`, d = `data-s="${scope}" data-k="${f.k}"`, hint = f.h ? `<span class="small">${esc(tx(f.h))}</span>` : '';
+  if (f.t === 'tick') return `<label class="tick"><input type="checkbox" id="${id}" ${d} ${v ? 'checked' : ''}>${esc(tx(f.l))}</label>`;
+  if (f.t === 'pick') return `<label for="${id}" class="${cls}">${esc(tx(f.l))}<select id="${id}" ${d}>${f.o.map(([a, b]) => `<option value="${a}" ${String(v) === a ? 'selected' : ''}>${esc(tx(b))}</option>`).join('')}</select></label>`;
+  return `<label for="${id}" class="${cls}"><span>${esc(tx(f.l))}${f.t === 'inr' ? ', ₹' : ''}</span><input id="${id}" ${d} data-t="${f.t}" data-min="${f.min}" data-max="${f.max}" inputmode="${f.t === 'inr' ? 'text' : 'decimal'}" autocomplete="off" value="${esc(show(v, f.t))}">${hint}<span class="err"></span></label>`;
+};
+const GF = [{ ...rupee('cost', ['Cost today', 'आज की क़ीमत']), min: 1 }, num('years', ['Years away', 'कितने साल बाद'], 1, 40), num('inflation', ['Price rise, %', 'दाम बढ़ेंगे, %'], 0, 15), rupee('saved', ['Saved so far', 'अब तक की बचत'])];
+const groups = list => list.map(([l, fs]) => `<fieldset><legend>${esc(tx(l))}</legend>${fs.map(f => { const sc = f.on || (list === ASSUME ? 'assume' : 'profile'); return field(f, sc, S[sc][f.k]); }).join('')}</fieldset>`).join('');
+function drawInputs() {
+  $('quick').innerHTML = QUICK.map(f => field(f, 'profile', S.profile[f.k])).join('');
+  $('form').innerHTML = groups(FORM); $('assume').innerHTML = groups(ASSUME);
+  $('taxform').innerHTML = TAXFORM.map(f => field(f, 'profile', S.profile[f.k])).join('');
+  $('goalrows').innerHTML = S.goals.map((g, i) => {
+    const n = esc(gname(g)), btns = `<div class="btns"><button type="button" data-act="up" data-i="${i}" ${i ? '' : 'disabled'} aria-label="${L('Move up', 'ऊपर करें')}: ${n}">↑</button><button type="button" data-act="down" data-i="${i}" ${i < S.goals.length - 1 ? '' : 'disabled'} aria-label="${L('Move down', 'नीचे करें')}: ${n}">↓</button>${g.type === 'retire' ? '' : `<button type="button" data-act="del" data-i="${i}" aria-label="${L('Remove', 'हटाएँ')}: ${n}">${L('Remove', 'हटाएँ')}</button>`}</div>`;
+    const head = g.type === 'retire' ? `<div class="top"><h3>${n}</h3>${btns}</div>` : `<div class="edit"><label for="g${i}-name"><span>${L('Goal', 'लक्ष्य')}</span><input id="g${i}-name" data-s="g${i}" data-k="name" maxlength="40" value="${n}"></label>${GF.map(f => field(f, 'g' + i, g[f.k], f.t === 'inr' ? 'wide' : '')).join('')}${btns}</div>`;
+    return `<div class="goal">${head}<div class="out" id="out-${esc(g.id)}"></div></div>`;
+  }).join('') || `<p class="mute">${L('No goals yet. Add one to see what it needs each month.', 'अभी कोई लक्ष्य नहीं है। एक जोड़ें और देखें कि हर महीने कितना चाहिए।')}</p>`;
+}
+const target = el => el.dataset.s?.[0] === 'g' ? S.goals[+el.dataset.s.slice(1)] : S[el.dataset.s];
+const put = (k, v) => { S.profile[k] = v; const el = $('profile-' + k); if (el && document.activeElement !== el) el.value = show(v, el.dataset.t); };
+let timer;
+addEventListener('input', e => {
+  const el = e.target, k = el.dataset?.k, o = k && target(el); if (!o) return;
+  let v = el.type === 'checkbox' ? el.checked : el.value;
+  if (el.dataset.t) {
+    v = parse(el.value, el.dataset.t); const { min, max } = el.dataset, bad = Number.isNaN(v) || v < +min || v > +max, say = n => el.dataset.t === 'inr' ? rs(+n) : n;
+    el.setAttribute('aria-invalid', bad); el.parentElement.querySelector('.err').textContent = bad ? L(`Enter a number from ${say(min)} to ${say(max)}`, `${say(min)} से ${say(max)} के बीच की संख्या लिखें`) : '';
+    if (bad) return;
+    if (['age', 'retireAge', 'years', 'dependants', 'planToAge'].includes(k)) v = Math.round(v);
+  } else if (k === 'confidence') v = +v;
+  if (o[k] === v) return;
+  mark(); o[k] = v; if (S.preset !== 'mine') S.preset = null;
+  if (k === 'name') delete o.nk;
+  if (k === 'gross') S.grossSet = true;
+  if (['takeHome', 'pfMonthly', 'work'].includes(k) && !S.grossSet) put('gross', guessGross(S.profile));
+  if (k === 'debt' && v > 0 && !S.profile.debtRate) put('debtRate', 36);
+  clearTimeout(timer); timer = setTimeout(update, 120);
+});
+addEventListener('focusout', e => { const el = e.target, o = el.dataset?.t && target(el); if (o) { el.value = show(o[el.dataset.k], el.dataset.t); el.setAttribute('aria-invalid', false); el.parentElement.querySelector('.err').textContent = ''; } });
+
+/* ---------- Outputs ---------- */
+const mixBar = m => `<div class="mix" role="img" aria-label="${L('Share funds', 'शेयर फंड')} ${Math.round(m.eq)}%, ${L('steady savings', 'स्थिर बचत')} ${Math.round(m.debt)}%, ${L('gold', 'सोना')} ${Math.round(m.gold)}%">${['eq', 'debt', 'gold'].filter(k => m[k] >= .5).map(k => `<i class="${k}" style="flex:${m[k]} 1 0;font-style:normal">${m[k] >= 9 ? Math.round(m[k]) + '%' : ''}</i>`).join('')}</div>`;
+const cur = () => R.goals.find(g => g.id === S.sel) || R.goals[0];
+const inflOf = g => 1 + (g.type === 'retire' ? S.assume.inflation : S.goals.find(x => x.id === g.id).inflation) / 100;
+function chartData() {
+  const flat = (rows, k) => rows.map(p => ({ year: p.year, lo: p.lo / k ** p.year, mid: p.mid / k ** p.year, hi: p.hi / k ** p.year }));
+  if (R.drawdown && (S.sel === 'draw' || !cur())) return { draw: true, rows: flat(R.drawdown.path, 1 + S.assume.inflation / 100) };
+  const g = cur(); return g ? { g, goal: g.targetToday, rows: flat(g.path, inflOf(g)) } : null;
+}
+function finding() {
+  const f = R.foundations, sh = R.goals.filter(g => g.short), n = R.goals.length, d = R.drawdown, m = rs(f.surplus);
+  if (d) return d.gap || d.chance < .995 ? L(`Spending ${rs(S.profile.spend)} a month, the chance that your money lasts to age ${d.toAge} is ${odds(d.chance)}`, `हर महीने ${rs(S.profile.spend)} के ख़र्च पर पैसा ${d.toAge} की उम्र तक चलने की संभावना: ${odds(d.chance)}`) : L('Your income covers your spending, so your savings can stay invested', 'आपकी आय से ख़र्च निकल जाता है, इसलिए बचत लगी रह सकती है');
+  if (R.overspend) return L(`You spend ${rs(R.overspend)} a month more than you get. Fix that first`, `आप हर महीने कमाई से ${rs(R.overspend)} ज़्यादा ख़र्च कर रहे हैं। पहले इसे ठीक करें`);
+  if (f.stuck) return f.surplus ? L('The loan is growing faster than you can pay it. Ask the lender for a lower rate', 'लोन आपके चुकाने से तेज़ बढ़ रहा है। बैंक से कम ब्याज की बात करें') : L('Nothing is left at the end of the month yet. Start by trimming spending', 'महीने के आख़िर में कुछ नहीं बचता। पहले ख़र्च थोड़ा घटाएँ');
+  if (!n) return L(`You can save ${m} a month. Add a goal to put it to work`, `आप हर महीने ${m} बचा सकते हैं। अब एक लक्ष्य जोड़ें`);
+  const pre = f.debtMonths ? L('First clear the loan. Then your', 'पहले लोन चुकाएँ। फिर') : L('Your', '');
+  if (!sh.length) return L(`${pre} ${m} a month is enough for ${n === 1 ? 'your goal' : `all ${n} goals`}${R.spare > 500 ? `, with ${rs(R.spare)} left over` : ''}`, `${pre} हर महीने के ${m} आपके ${n === 1 ? 'लक्ष्य' : `सभी ${n} लक्ष्यों`} के लिए काफ़ी हैं${R.spare > 500 ? `, और ${rs(R.spare)} बचते हैं` : ''}`);
+  const g = sh[0], nm = gname(g);
+  return L(`${pre} ${m} a month covers ${n - sh.length} of ${n} goals. ${nm} ${g.later ? `needs ${moreYears(g.later)}` : 'needs a bigger change'}`, `${pre} हर महीने के ${m} से ${n} में से ${n - sh.length} ${n - sh.length === 1 ? 'लक्ष्य पूरा होता है' : 'लक्ष्य पूरे होते हैं'}। ${nm}: ${g.later ? `${moreYears(g.later)} ${g.later === 1 ? 'लगेगा' : 'लगेंगे'}` : 'बड़ा बदलाव चाहिए'}`);
+}
+
+function strategies() {
+  const p = S.profile, f = R.foundations, t = R.tax, m = t.marginal, long = [...R.goals].sort((a, b) => b.years - a.years)[0], out = [], ready = f.start === 0, d = R.drawdown;
+  const add = (status, title, val, why) => out.push({ status, title: tx(title), val: tx(val), why: tx(why) });
+  const infl = long ? Math.pow(inflOf(long), long.years) : 1;
+  if (f.payFirst) add('now', ['Pay off costly loans before investing', 'निवेश से पहले महँगा लोन चुकाएँ'], [`${rs(p.debt * p.debtRate / 100)} a year in interest`, `साल का ${rs(p.debt * p.debtRate / 100)} ब्याज`], [`Paying off a ${p.debtRate}% loan is like a sure ${p.debtRate}% return. Share funds may give about ${pct(E.gainNet(S.assume.equity / 100, 10))} after tax, and that is not sure.`, `${p.debtRate}% वाला लोन चुकाना ${p.debtRate}% के पक्के मुनाफ़े जैसा है। शेयर फंड टैक्स के बाद क़रीब ${pct(E.gainNet(S.assume.equity / 100, 10))} दे सकते हैं, और वह पक्का नहीं है।`]);
+  else add('none', ['Pay off costly loans before investing', 'निवेश से पहले महँगा लोन चुकाएँ'], ['Nothing to pay off first', 'पहले चुकाने लायक़ कुछ नहीं'], ['This matters for credit cards and personal loans, where interest is higher than most investments earn.', 'यह क्रेडिट कार्ड और पर्सनल लोन के लिए है, जिनका ब्याज ज़्यादातर निवेश की कमाई से ऊपर होता है।']);
+  add(p.cash >= f.full ? 'done' : 'now', ['Keep a safety fund', 'मुसीबत के लिए अलग पैसा रखें'], [`${rs(f.full)}, or ${f.months} months of spending`, `${rs(f.full)}, यानी ${f.months} महीने का ख़र्च`], ['Keep one month in a savings account and the rest in an FD you can break. Then a job loss or hospital bill does not force you to sell or borrow.', 'एक महीने का ख़र्च बचत खाते में और बाक़ी ऐसी FD में रखें जिसे तोड़ सकें। तब नौकरी जाने या अस्पताल के ख़र्च पर उधार नहीं लेना पड़ेगा।']);
+  add('now', ['Match the money to the date', 'जितना समय, वैसा निवेश'], long ? [`Up to ${Math.round(Math.max(...R.goals.map(g => g.mix.eq)))}% in share funds now`, `अभी शेयर फंड में ${Math.round(Math.max(...R.goals.map(g => g.mix.eq)))}% तक`] : [`${Math.round(d?.mix.eq || 0)}% in share funds`, `शेयर फंड में ${Math.round(d?.mix.eq || 0)}%`], ['Money you need within 3 years stays out of share funds. Money for later can take more, up to a limit set by your answer on losses.', '3 साल के अंदर चाहिए तो शेयर फंड में न रखें। दूर के लक्ष्य में ज़्यादा रख सकते हैं, आपके जोखिम वाले जवाब की सीमा तक।']);
+  if (long && long.give > 0) {
+    const q = { years: long.years, mix: long.mixFn, raise: R.raise, start: f.start }, a = E.steady({ ...q, ret: long.ret }), b = E.steady({ ...q, ret: { ...long.ret, eq: long.ret.eq - .01 } }), loss = rs((a - b) * long.give / infl), flat = rs(a * long.give / E.steady({ ...q, ret: long.ret, raise: () => 1 })), nm = gname(long);
+    add(ready ? 'now' : 'next', ['Choose low-cost funds', 'कम ख़र्च वाले फंड चुनें'], [`1% extra in fees costs ${loss}`, `1% ज़्यादा फ़ीस से ${loss} का नुक़सान`], [`That is what higher yearly fees would take from “${nm}”, at today’s prices. “Direct” index funds usually charge the least.`, `इतना पैसा “${nm}” से फ़ीस में चला जाएगा, आज की क़ीमतों में। “डायरेक्ट” इंडेक्स फंड की फ़ीस आम तौर पर सबसे कम होती है।`]);
+    if (R.step) add('now', ['Save a little more every year', 'हर साल बचत थोड़ी बढ़ाएँ'], [`${rs(long.give)} can do the work of ${flat}`, `${rs(long.give)} करेंगे ${flat} का काम`], [`Start small and add ${p.stepUp}% a year as your pay rises. You reach the same amount as someone who saves a much bigger fixed sum.`, `छोटी रक़म से शुरू करें और कमाई बढ़ने पर हर साल ${p.stepUp}% जोड़ें। नतीजा वही मिलेगा जो बहुत बड़ी तय रक़म से मिलता।`]);
+    else add('next', ['Save a little more every year', 'हर साल बचत थोड़ी बढ़ाएँ'], ['Even 5% a year helps', 'साल का 5% भी काफ़ी मदद करता है'], ['Take it out of each pay rise, before you get used to spending it.', 'तनख़्वाह बढ़ते ही इसे अलग कर दें, ख़र्च की आदत पड़ने से पहले।']);
+  } else add('next', ['Choose low-cost funds', 'कम ख़र्च वाले फंड चुनें'], ['“Direct” index funds', '“डायरेक्ट” इंडेक्स फंड'], ['Fees are certain and returns are not. Compare the yearly fee, called the expense ratio, first.', 'फ़ीस पक्की है, मुनाफ़ा नहीं। पहले सालाना फ़ीस देखें, जिसे एक्सपेंस रेशियो कहते हैं।']);
+  const nw = t.better === 'new';
+  add('now', ['Pick the cheaper tax regime', 'सस्ती टैक्स व्यवस्था चुनें'], t.saving ? [`Saves ${rs(t.saving)} a year`, `साल में ${rs(t.saving)} की बचत`] : ['Same tax in both', 'दोनों में बराबर टैक्स'], nw ? ['The new regime costs you less with these numbers. Check again if your rent, home loan or deductions change.', 'इन आँकड़ों पर नई व्यवस्था सस्ती है। किराया, होम लोन या कटौती बदले तो दोबारा देखें।'] : [`The old regime costs you less because you can subtract ${rs(t.deductions)}.`, `पुरानी व्यवस्था सस्ती है, क्योंकि आप ${rs(t.deductions)} घटा सकते हैं।`]);
+  const nps = RULES.employerNps * .5 * p.gross * m;
+  if (p.work === 'salaried') add(nps > 1000 ? 'now' : 'none', ['Ask your employer about NPS', 'कंपनी से NPS के बारे में पूछें'], nps > 1000 ? [`Up to ${rs(nps)} a year less tax`, `साल में ${rs(nps)} तक कम टैक्स`] : ['No tax to save right now', 'अभी बचाने लायक़ टैक्स नहीं'], ['If your employer puts part of your pay in NPS, up to 14% of basic pay is not taxed, even in the new regime. The money stays locked till retirement. You can then take out up to 80%, but only 60% is tax-free. This assumes basic is half your pay.', 'कंपनी आपकी तनख़्वाह का हिस्सा NPS में डाले, तो बेसिक के 14% तक पर टैक्स नहीं लगता, नई व्यवस्था में भी। पैसा रिटायरमेंट तक बंद रहता है। तब 80% तक निकाल सकते हैं, पर टैक्स-मुक्त सिर्फ़ 60% है। यहाँ बेसिक को तनख़्वाह का आधा माना है।']);
+  const fd = pct(m ? .071 / (1 - m) : .071);
+  add(ready || d ? 'now' : 'next', p.girl ? ['Use Sukanya Samriddhi and PPF', 'सुकन्या समृद्धि और PPF का इस्तेमाल करें'] : ['Use PPF for long-term safe money', 'लंबे समय की सुरक्षित बचत PPF में'], [`PPF at 7.1% is like a ${fd} FD`, `7.1% वाला PPF, ${fd} वाली FD जैसा`], p.girl ? [`You pay no tax on the interest from either. Sukanya Samriddhi gives 8.2% for a daughter under 10. The money is locked for years.`, 'दोनों के ब्याज पर टैक्स नहीं लगता। 10 साल से छोटी बेटी के लिए सुकन्या समृद्धि 8.2% देती है। पैसा कई साल बंद रहता है।'] : ['You pay no tax on PPF interest. You can put in up to ₹1.5 lakh a year, and it is locked for 15 years.', 'PPF के ब्याज पर टैक्स नहीं लगता। साल में ₹1.5 लाख तक डाल सकते हैं, और पैसा 15 साल बंद रहता है।']);
+  add('next', ['Use the tax-free gain each year', 'हर साल की टैक्स-मुक्त बढ़त का फ़ायदा लें'], [`Saves up to ${inr(RULES.ltcg.exempt * RULES.ltcg.rate * 1.04)} a year`, `साल में ${inr(RULES.ltcg.exempt * RULES.ltcg.rate * 1.04)} तक की बचत`], ['The first ₹1.25 lakh of long-term profit from share funds each year has no tax. Once your profit is that big, sell and buy back that much before 31 March.', 'शेयर फंड के लंबे समय के मुनाफ़े में हर साल पहले ₹1.25 लाख पर टैक्स नहीं लगता। मुनाफ़ा इतना हो जाए, तो 31 मार्च से पहले उतना बेचकर फिर ख़रीद लें।']);
+  add('next', ['Reset the mix once a year', 'साल में एक बार संतुलन ठीक करें'], ['When it is off by 5 points', 'जब 5 अंक का फ़र्क़ आ जाए'], ['If share funds grow past their share, send new savings to the other side. Sell only if that is not enough.', 'शेयर फंड अपने हिस्से से ज़्यादा हो जाएँ, तो नई बचत दूसरी तरफ़ डालें। इससे काम न बने, तभी बेचें।']);
+  add('next', ['Keep gold small', 'सोना थोड़ा ही रखें'], ['5% to 10%', '5% से 10%'], ['Gold often moves differently from shares, which helps. But it pays no interest, and its recent rise may not repeat. Jewellery loses making charges.', 'सोना अक्सर शेयरों से अलग चलता है, इससे सहारा मिलता है। पर इस पर ब्याज नहीं मिलता, और हाल की तेज़ी दोबारा हो, ज़रूरी नहीं। गहनों में मेकिंग चार्ज का नुक़सान है।']);
+  add(d ? 'now' : p.retireAge - p.age <= 5 ? 'next' : 'none', ['Split retirement money into three pots', 'रिटायरमेंट का पैसा तीन हिस्सों में रखें'], d ? [`${rs(d.buckets.near)} for the first 2 years`, `पहले 2 साल के लिए ${rs(d.buckets.near)}`] : ['Start 5 years before you retire', 'रिटायरमेंट से 5 साल पहले शुरू करें'], ['One pot for the next two years, one for the years after, and one that keeps growing. When markets fall, you live off the first pot.', 'एक हिस्सा अगले दो साल का, एक उसके बाद का, और एक जो बढ़ता रहे। बाज़ार गिरे तो पहले हिस्से से ख़र्च चलाएँ।']);
+  const rank = { now: 0, next: 1, done: 2, none: 3 }; return out.sort((a, b) => rank[a.status] - rank[b.status]);
+}
+const STATUS = { now: ['Fits now', 'अभी के लिए ठीक'], next: ['Later', 'बाद में'], done: ['Done', 'पूरा'], none: ['Not needed now', 'अभी ज़रूरत नहीं'] };
+
+function steps() {
+  const f = R.foundations, p = S.profile, c = R.cover, d = R.drawdown, out = [], add = (when, title, body, amt = '') => out.push({ when: tx(when), title: tx(title), body: tx(body), amt });
+  const done = ['Done', 'पूरा'], wait = ['When you have savings', 'जब बचत होने लगे'], by = m => [`By ${monthAt(m)}`, `${monthAt(m)} तक`], a = f.starterMonths, b = a + f.debtMonths, e = b + f.bufferMonths;
+  add(f.starterMonths ? by(a) : p.cash < f.starter ? wait : done, ['Keep one month of spending in the bank', 'एक महीने का ख़र्च बैंक में रखें'], ['So a small problem does not go on a credit card.', 'ताकि छोटी मुसीबत में क्रेडिट कार्ड न चलाना पड़े।'], rs(f.starter));
+  if (p.debt) add(d && f.payFirst ? ['Now', 'अभी'] : !f.payFirst ? ['On its normal schedule', 'तय समय पर'] : f.debtMonths ? (f.stuck ? wait : by(b)) : f.paidNow >= p.debt ? ['Today', 'आज'] : wait, f.payFirst ? ['Pay off the card or personal loan', 'कार्ड या पर्सनल लोन चुकाएँ'] : ['Keep paying the loan as usual', 'लोन की क़िस्त भरते रहें'], f.payFirst ? [`${f.paidNow > 0 ? `Pay ${rs(f.paidNow)} from the bank today${f.debtMonths && !d ? ' and the rest from monthly savings' : ''}. ` : ''}${d?.paidDebt ? `Pay ${rs(d.paidDebt)} from retirement money. ` : ''}Its ${p.debtRate}% interest is more than investing is likely to earn.`, `${f.paidNow > 0 ? `${rs(f.paidNow)} आज बैंक से चुकाएँ${f.debtMonths && !d ? ', बाक़ी हर महीने की बचत से' : ''}। ` : ''}${d?.paidDebt ? `${rs(d.paidDebt)} रिटायरमेंट के पैसे से चुकाएँ। ` : ''}इसका ${p.debtRate}% ब्याज निवेश की संभावित कमाई से ज़्यादा है।`] : [`At ${p.debtRate}% it costs less than share funds are likely to earn.`, `${p.debtRate}% पर यह शेयर फंड की संभावित कमाई से सस्ता है।`], rs(p.debt));
+  if (c.term || c.health) add(['This month', 'इसी महीने'], ['Get enough insurance', 'पूरा बीमा लें'], [`${c.term ? `Term life cover: about ${rs(c.term)} more, so your family has ${years(c.multiple)} of income. ` : ''}${c.health ? `Health cover: ${rs(c.health)} more, to reach at least ₹10 lakh. ` : ''}Add the premium to your monthly spending above.`, `${c.term ? `टर्म लाइफ़ कवर: क़रीब ${rs(c.term)} और, ताकि परिवार के पास ${years(c.multiple)} की कमाई हो। ` : ''}${c.health ? `हेल्थ कवर: ${rs(c.health)} और, ताकि कम से कम ₹10 लाख हो। ` : ''}प्रीमियम को ऊपर महीने के ख़र्च में जोड़ दें।`]);
+  add(d ? (f.bufferLeft > d.toBuffer + 1 ? wait : d.toBuffer ? ['Now', 'अभी'] : done) : f.bufferMonths ? (f.stuck ? wait : by(e)) : f.stuck ? wait : done, [`Build a safety fund of ${f.months} months`, `${f.months} महीने का सेफ़्टी फंड बनाएँ`], p.work === 'self' ? ['Nine months, because business income goes up and down.', 'नौ महीने, क्योंकि व्यापार की कमाई ऊपर-नीचे होती है।'] : R.retired ? [`${d?.toBuffer ? `Move ${rs(d.toBuffer)} from retirement money. ` : ''}Twelve months, so you need not sell when markets are down.`, `${d?.toBuffer ? `${rs(d.toBuffer)} रिटायरमेंट के पैसे से डालें। ` : ''}बारह महीने, ताकि बाज़ार गिरने पर बेचना न पड़े।`] : ['For a job loss or a hospital bill. Keep it where you can reach it in a day.', 'नौकरी जाने या अस्पताल के ख़र्च के लिए। ऐसी जगह रखें जहाँ से एक दिन में मिल जाए।'], rs(f.full));
+  if (d) {
+    const k = d.buckets;
+    add(['Now', 'अभी'], ['Set up three pots', 'तीन हिस्से बनाएँ'], [`${rs(k.near)} in the bank and FDs for the next two years. ${rs(k.steady)} in steady savings${p.age >= 60 && k.scss ? `, of which up to ${rs(k.scss)} can earn 8.2% in the Senior Citizens Savings Scheme` : ''}. ${rs(k.growth)} in share funds and gold for later.`, `अगले दो साल के लिए ${rs(k.near)} बैंक और FD में। ${rs(k.steady)} स्थिर बचत में${p.age >= 60 && k.scss ? `, जिसमें से ${rs(k.scss)} तक सीनियर सिटीज़न सेविंग्स स्कीम में 8.2% पा सकते हैं` : ''}। ${rs(k.growth)} बाद के लिए शेयर फंड और सोने में।`], rs(d.corpus));
+    add(['Every year', 'हर साल'], ['Check how much you spend', 'देखें कि कितना ख़र्च हो रहा है'], [`Spending up to ${rs(d.safe)} a month in all, rising with prices, has a chance of ${odds(R.assume.confidence / 100)} of lasting to age ${d.toAge}.`, `कुल ख़र्च हर महीने ${rs(d.safe)} तक रहे और महंगाई के साथ बढ़े, तो ${d.toAge} की उम्र तक चलने की संभावना: ${odds(R.assume.confidence / 100)}।`]);
+  } else {
+    const v = R.invest, lump = f.lump ? f.lump - R.idle : f.excess > 1000 ? f.excess : 0;
+    add(f.stuck ? wait : f.start ? [`From ${monthAt(f.start)}`, `${monthAt(f.start)} से`] : ['Now', 'अभी'], ['Start monthly investing for your goals', 'लक्ष्यों के लिए हर महीने निवेश शुरू करें'], v.total ? [`Each month: ${rs(v.eq)} in share funds, ${rs(v.debt)} in steady savings${v.gold >= 50 ? ` and ${rs(v.gold)} in gold` : ''}.${lump > 0 ? ` Begin with ${rs(lump)} of spare cash.` : ''}`, `हर महीने: ${rs(v.eq)} शेयर फंड में, ${rs(v.debt)} स्थिर बचत में${v.gold >= 50 ? ` और ${rs(v.gold)} सोने में` : ''}।${lump > 0 ? ` शुरुआत ${rs(lump)} के बचे हुए नक़द से करें।` : ''}`] : ['This begins once the steps above are done.', 'ऊपर के क़दम पूरे होने पर यह शुरू होगा।'], v.total ? rs(v.total) : '');
+    if (R.spare > 500 || R.idle > 1000) add(['Then', 'फिर'], ['Decide what to do with the rest', 'बचे हुए पैसे का फ़ैसला करें'], [`Every goal is covered${R.idle > 1000 ? `, and ${rs(R.idle)} of cash is spare` : ''}. Reach a goal sooner, add a new one, or enjoy it.`, `सभी लक्ष्य पूरे हो रहे हैं${R.idle > 1000 ? `, और ${rs(R.idle)} नक़द बचा है` : ''}। कोई लक्ष्य जल्दी पूरा करें, नया जोड़ें, या ख़र्च करें।`], R.spare > 500 ? rs(R.spare) : '');
+    add(['Every year', 'हर साल'], ['Save a bit more and reset the mix', 'थोड़ा ज़्यादा बचाएँ और संतुलन ठीक करें'], [`Raise the monthly amount by ${p.stepUp}%, then come back here and check the plan.`, `महीने की रक़म ${p.stepUp}% बढ़ाएँ, फिर यहाँ आकर प्लान देखें।`]);
+  }
+  return out;
+}
+
+function goalOut(g) {
+  const yr = NOW.getFullYear() + g.years, can = Number.isFinite(g.need), rt = g.type === 'retire';
+  const line = g.short ? `<span class="warn">${L('Not enough yet.', 'अभी कम है।')}</span> ${can ? L(`It needs ${rs(g.need)} a month. `, `हर महीने ${rs(g.need)} चाहिए। `) : L('It is due before you can start investing. ', 'निवेश शुरू होने से पहले ही इसका समय आ जाएगा। ')}${L(`This covers ${rs(g.affordToday)} of the ${rs(g.targetToday)}${g.later ? `, or all of it if you wait ${moreYears(g.later)}` : ''}.`, `इससे ${rs(g.targetToday)} में से ${rs(g.affordToday)} पूरे होंगे${g.later ? `, या ${moreYears(g.later)} रुकें तो पूरा` : ''}।`)}`
+    : L(`On track. The chance of reaching it is ${odds(g.chance)}.`, `सही रास्ते पर। पहुँचने की संभावना: ${odds(g.chance)}।`);
+  const where = rt ? L('Steady part: EPF, VPF or PPF.', 'स्थिर हिस्सा: EPF, VPF या PPF।') : g.years <= 3 ? L('Steady part: FDs or a recurring deposit that ends on the date.', 'स्थिर हिस्सा: FD या RD जो उसी समय पूरी हो।') : S.profile.girl && g.years >= 12 ? L('Steady part: Sukanya Samriddhi if this is for your daughter, otherwise FDs or debt funds.', 'स्थिर हिस्सा: बेटी के लिए हो तो सुकन्या समृद्धि, नहीं तो FD या डेट फंड।') : L('Steady part: FDs or debt funds that end near the date.', 'स्थिर हिस्सा: FD या डेट फंड जो उसी समय के आसपास पूरे हों।');
+  const need = rt ? L(`You need ${rs(g.targetToday)} at today’s prices, which will be ${rs(g.target)} in ${yr}.`, `आज की क़ीमतों में ${rs(g.targetToday)} चाहिए, जो ${yr} में ${rs(g.target)} होंगे।`) : L(`With rising prices, it will cost ${rs(g.target)} in ${yr}.`, `दाम बढ़ने पर ${yr} में ${rs(g.target)} लगेंगे।`);
+  return `<div><div class="big">${L(`${rs(g.give)} a month`, `हर महीने ${rs(g.give)}`)}</div><p>${line}</p>${g.added > 0 ? `<p class="small mute">${L(`Starts with ${rs(g.added)} of your spare cash.`, `शुरुआत आपके ${rs(g.added)} के बचे नक़द से।`)}</p>` : ''}</div><div style="display:grid;gap:6px">${mixBar(g.mix)}<p class="small mute">${where} ${need}</p></div>`;
+}
+
+function update() {
+  R = E.plan(S); save();
+  const f = R.foundations, t = R.tax, d = R.drawdown, p = S.profile, rate = pct(t.marginal), nw = t.better === 'new';
+  $('presets').innerHTML = Object.entries(PRESETS).map(([k, [l]]) => `<button type="button" data-preset="${k}" ${k === 'mine' ? 'class="own"' : `aria-pressed="${S.preset === k}"`}>${esc(tx(l))}</button>`).join('');
+  $('find').textContent = finding().trim();
+  $('note').textContent = S.preset && S.preset !== 'mine' ? L('This is a made-up example. Tap “Use my own numbers” to see your own plan.', 'यह एक काल्पनिक उदाहरण है। अपना प्लान देखने के लिए “अपनी जानकारी भरें” दबाएँ।') : L('Based on the numbers below. Change any of them and this updates at once.', 'यह नीचे दी गई जानकारी पर बना है। कुछ भी बदलें, यह तुरंत बदल जाएगा।');
+  const tabs = [...(d ? [['draw', L('Retirement money', 'रिटायरमेंट का पैसा')]] : []), ...R.goals.map(g => [g.id, gname(g)])];
+  if (!tabs.some(([k]) => k === S.sel)) S.sel = tabs[0]?.[0];
+  $('tabs').innerHTML = tabs.length > 1 ? tabs.map(([k, l]) => `<button type="button" data-tab="${esc(k)}" aria-pressed="${k === S.sel}">${esc(l)}</button>`).join('') : '';
+  draw();
+  $('profile-debtRate').parentElement.hidden = !p.debt; $('profile-incomeRises').parentElement.hidden = !R.retired;
+  const size = L(`${f.months} months, ${rs(f.full)}`, `${f.months} महीने, ${rs(f.full)}`), v = R.invest;
+  $('figs').innerHTML = [
+    d ? [L('Can spend fairly safely', 'इतना ख़र्च ठीक रहेगा'), rs(d.safe), L(`a month; you spend ${rs(p.spend)}`, `हर महीने; अभी ${rs(p.spend)}`)] : [L('You can save', 'आप बचा सकते हैं'), rs(f.surplus), L('each month', 'हर महीने')],
+    [L('Safety fund', 'सेफ़्टी फंड'), d ? (f.bufferLeft > d.toBuffer + 1 ? L('Not yet', 'अभी नहीं') : L('Ready', 'तैयार')) : f.stuck && p.cash < f.full ? L('Not yet', 'अभी नहीं') : f.start ? monthAt(f.start) : L('Ready', 'तैयार'), size],
+    [L('In share funds', 'शेयर फंड में'), Math.round(d ? d.mix.eq : v.total ? v.eq / v.total * 100 : 0) + '%', d ? L('of retirement money', 'रिटायरमेंट के पैसे का') : L('of monthly investing', 'हर महीने के निवेश का')],
+    [L('Cheaper tax regime', 'सस्ती टैक्स व्यवस्था'), t.saving ? (nw ? L('New', 'नई') : L('Old', 'पुरानी')) : L('Same', 'बराबर'), t.saving ? L(`saves ${rs(t.saving)} a year`, `साल में ${rs(t.saving)} की बचत`) : L('no difference', 'कोई फ़र्क़ नहीं')]
+  ].map(([a, b, c]) => `<dl><div><dt>${a}</dt><dd>${b}<span>${c}</span></dd></div></dl>`).join('');
+  $('steps').innerHTML = steps().map(s => `<li><span class="when">${s.when}</span><div><h3>${s.title}</h3><p>${s.body}</p></div><span class="amt">${s.amt}</span></li>`).join('');
+  for (const g of S.goals) { const el = $('out-' + g.id), r = R.goals.find(x => x.id === g.id); if (el) el.innerHTML = r ? goalOut(r) : `<p class="mute">${L('You have reached this age. The chart above shows how long the money can last.', 'आप इस उम्र तक पहुँच चुके हैं। ऊपर का चार्ट दिखाता है कि पैसा कितना चलेगा।')}</p>`; }
+
+  const m = Math.max(t.new.tax, t.old.tax, 1);
+  $('taxhead').textContent = t.new.tax === 0 && t.old.tax === 0 ? L('You pay no income tax in either regime', 'दोनों व्यवस्थाओं में आपका आयकर शून्य है') : t.saving ? (nw ? L(`The new tax regime saves you ${rs(t.saving)} a year`, `नई टैक्स व्यवस्था से साल में ${rs(t.saving)} बचते हैं`) : L(`The old tax regime saves you ${rs(t.saving)} a year`, `पुरानी टैक्स व्यवस्था से साल में ${rs(t.saving)} बचते हैं`)) : L('Both tax regimes cost you the same', 'दोनों टैक्स व्यवस्थाओं में बराबर टैक्स है');
+  $('taxbars').innerHTML = [[L('New regime', 'नई व्यवस्था'), t.new, nw], [L('Old regime', 'पुरानी व्यवस्था'), t.old, !nw]].map(([n, x, win]) => `<div class="row"><div class="lab"><span>${n}</span><b>${inr(x.tax)}</b></div><div class="track"><i class="${win ? '' : 'ghost'}" style="width:${x.tax / m * 100}%"></i></div></div>`).join('');
+  $('taxnote').textContent = (!nw ? L(`You can subtract ${rs(t.deductions)}, which is enough to beat the new regime’s lower rates.`, `आप ${rs(t.deductions)} घटा सकते हैं, जो नई व्यवस्था की कम दरों से बेहतर है।`) : t.new.tax === 0 ? L('At this income the new regime charges no tax.', 'इस आय पर नई व्यवस्था में कोई टैक्स नहीं है।') : t.breakEven === null ? L('No realistic amount of deductions makes the old regime cheaper.', 'कटौतियाँ कितनी भी हों, पुरानी व्यवस्था सस्ती नहीं होगी।') : L(`The old regime would be cheaper only if you could subtract more than about ${rs(t.breakEven)}. You have ${rs(t.deductions)}.`, `पुरानी व्यवस्था तभी सस्ती होगी जब आप क़रीब ${rs(t.breakEven)} से ज़्यादा घटा सकें। अभी ${rs(t.deductions)} है।`)) + ' ' + L(`Worked out on a yearly income of ${rs(p.gross)}${S.grossSet || (S.preset && S.preset !== 'mine') ? '' : ', estimated from your monthly money'}, for 2026-27.`, `यह ${rs(p.gross)} की सालाना आय पर है${S.grossSet || (S.preset && S.preset !== 'mine') ? '' : ', जो महीने की कमाई से अंदाज़ा है'}, 2026-27 के लिए।`);
+
+  const open = R.products.filter(x => x.open), inf = S.assume.inflation / 100, max = Math.max(...open.map(x => x.net), inf) * 1.04, lose = open.filter(x => x.real < 0).map(x => tx(x.name));
+  $('keephead').textContent = lose.length ? L(`Prices rise faster than ${lose.join(' and ')} after tax`, `टैक्स के बाद ${lose.join(' और ')} महंगाई से पीछे ${lose.length > 1 ? 'हैं' : 'है'}`) : L('After tax, all of these keep up with rising prices', 'टैक्स के बाद ये सभी महंगाई के बराबर या आगे हैं');
+  $('keepnote').textContent = L(`${t.marginal ? `What each option leaves in a year after tax at your ${rate} rate.` : 'What each option gives in a year. You pay no income tax at this income.'} The dashed line is price rise, ${S.assume.inflation}% a year. If a bar stops before it, your money buys less each year. Share funds and gold are guesses and can fall. Post office, PPF and Sukanya rates run to 31 December 2026.`, `${t.marginal ? `आपकी ${rate} टैक्स दर के बाद साल में कितना बचता है।` : 'हर विकल्प साल में कितना देता है। इस आय पर आपको आयकर नहीं देना है।'} टूटी रेखा महंगाई है, साल में ${S.assume.inflation}%। पट्टी उससे पहले रुक जाए, तो आपका पैसा हर साल कम चीज़ें ख़रीदेगा। शेयर फंड और सोने की दर अनुमान है और गिर सकती है। पोस्ट ऑफ़िस, PPF और सुकन्या की दरें 31 दिसंबर 2026 तक की हैं।`);
+  $('keepbars').innerHTML = `<div class="row small mute"><span></span><span></span><span class="n">${L('You keep', 'आपको मिला')}</span><span class="n">${L('Above prices', 'महंगाई से ऊपर')}</span></div>` + open.map(x => `<div class="row"><div>${tx(x.name).replace(/^a bank/, 'Bank')}<small>${tx(x.what)}</small></div><div class="track" style="--inf:${inf / max * 100}%"><i class="${x.real < 0 ? 'ghost' : ''}" style="width:${x.net / max * 100}%"></i></div><span class="n"><b>${x.rate && x.net === x.gross ? +(x.rate * 100).toFixed(2) + '%' : pct(x.net)}</b></span><span class="n ${x.real < 0 ? 'warn' : ''}">${x.real >= 0 ? '+' : ''}${pct(x.real)}</span></div>`).join('');
+
+  const st = strategies(), card = s => `<article><span class="st ${s.status}">${tx(STATUS[s.status])}</span><h3>${esc(s.title)}</h3><div class="val">${esc(s.val)}</div><p class="mute">${esc(s.why)}</p></article>`, now = st.filter(s => s.status === 'now'), rest = st.filter(s => s.status !== 'now');
+  $('strathead').textContent = L(`${now.length} money strategies that fit these numbers`, `इन आँकड़ों पर ठीक बैठने वाली ${now.length} रणनीतियाँ`);
+  $('strats').innerHTML = now.map(card).join(''); $('rest').innerHTML = rest.map(card).join('');
+  $('restsum').textContent = L(`See ${rest.length} more for later`, `बाद के लिए ${rest.length} और देखें`);
+}
+
+/* ---------- Chart ---------- */
+let geo = null;
+function draw() {
+  const svg = $('fan'), D = chartData(), W = svg.clientWidth, H = svg.clientHeight; $('tip').hidden = true;
+  if (!D || !W) { svg.innerHTML = ''; $('cap').textContent = L('Add a goal to see how its savings could grow.', 'लक्ष्य जोड़ें, फिर देखें कि उसकी बचत कैसे बढ़ सकती है।'); $('fantable').innerHTML = ''; geo = null; return; }
+  const Lm = 70, Rr = 14, T = 16, B = 28, rows = D.rows, n = rows.at(-1).year, top = Math.max(...rows.map(r => r.hi), D.goal || 0) * 1.06 || 1;
+  const raw = top / 4, mag = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].find(k => k * mag >= raw) * mag;
+  const x = y => Lm + (W - Lm - Rr) * (n ? y / n : 0), y = v => H - B - (H - T - B) * v / top;
+  const line = k => rows.map(r => `${x(r.year).toFixed(1)},${y(r[k]).toFixed(1)}`), y0 = NOW.getFullYear();
+  let g = ''; for (let v = 0; v <= top; v += step) g += `<line x1="${Lm}" x2="${W - Rr}" y1="${y(v)}" y2="${y(v)}" stroke="#ffffff" stroke-opacity=".16"/><text x="${Lm - 8}" y="${y(v) + 4}" text-anchor="end">${axis(v)}</text>`;
+  const every = Math.max(1, Math.ceil(n / Math.max(2, Math.floor((W - Lm) / 80))));
+  for (let k = 0; k <= n; k += every) g += `<text x="${x(k)}" y="${H - 6}" text-anchor="${k === 0 ? 'start' : k === n ? 'end' : 'middle'}">${y0 + k}</text>`;
+  svg.innerHTML = g + `<polygon points="${[...line('hi'), ...line('lo').reverse()].join(' ')}" fill="#e6f5c8" fill-opacity=".2"/><polyline points="${line('mid').join(' ')}" fill="none" stroke="#e6f5c8" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`
+    + (D.goal ? `<line x1="${Lm}" x2="${W - Rr}" y1="${y(D.goal)}" y2="${y(D.goal)}" stroke="#ff8f7d" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${Lm + 6}" y="${y(D.goal) - 8}" style="fill:#fff;font-weight:600">${L('You need', 'ज़रूरत')} ${rs(D.goal)}</text>` : '')
+    + `<circle cx="${x(n)}" cy="${y(rows.at(-1).mid)}" r="5" fill="#e6f5c8" stroke="#00463c" stroke-width="2"/><line id="cross" y1="${T}" y2="${H - B}" stroke="#fff" stroke-opacity=".7" visibility="hidden"/>`;
+  $('cap').textContent = D.draw ? L('How long your retirement money could last, at today’s prices. The line is the middle result of 1,000 computer trials. 8 in 10 land in the shaded part.', 'रिटायरमेंट का पैसा कितना चल सकता है, आज की कीमतों में। रेखा 1,000 कंप्यूटर परीक्षणों का बीच का नतीजा है। 10 में से 8 नतीजे हल्के रंग वाले हिस्से में आते हैं।') : L(`How your savings for “${gname(D.g)}” could grow, at today’s prices. The line is the middle result of 1,000 computer trials. 8 in 10 land in the shaded part.`, `“${gname(D.g)}” की बचत कैसे बढ़ सकती है, आज की कीमतों में। रेखा 1,000 कंप्यूटर परीक्षणों का बीच का नतीजा है। 10 में से 8 नतीजे हल्के रंग वाले हिस्से में आते हैं।`);
+  svg.setAttribute('aria-label', `${$('cap').textContent} ${L('Middle result at the end', 'आख़िर में बीच का नतीजा')}: ${rs(rows.at(-1).mid)}.`);
+  $('fantable').innerHTML = `<table><thead><tr>${[L('Year', 'साल'), L('If markets do badly', 'बाज़ार ख़राब रहा'), L('Middle', 'बीच का'), L('If markets do well', 'बाज़ार अच्छा रहा')].map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr><td>${y0 + r.year}</td><td>${rs(r.lo)}</td><td>${rs(r.mid)}</td><td>${rs(r.hi)}</td></tr>`).join('')}</tbody></table>`;
+  geo = { rows, x, n, Lm, W, Rr, y0, at: n };
+}
+function point(k) {
+  if (!geo) return; const i = Math.max(0, Math.min(geo.n, k)), r = geo.rows[i], X = geo.x(i), c = $('cross'), tip = $('tip'); geo.at = i;
+  c.setAttribute('x1', X); c.setAttribute('x2', X); c.setAttribute('visibility', 'visible');
+  tip.innerHTML = `${geo.y0 + i}<br><b>${rs(r.mid)}</b> ${L('middle', 'बीच का')}<br>${rs(r.lo)} ${L('to', 'से')} ${rs(r.hi)}`; tip.hidden = false;
+  tip.style.left = Math.max(0, Math.min(geo.W - tip.offsetWidth, X > geo.W / 2 ? X - tip.offsetWidth - 12 : X + 12)) + 'px';
+}
+const unpoint = () => { $('tip').hidden = true; $('cross')?.setAttribute('visibility', 'hidden'); };
+$('fan').addEventListener('pointermove', e => { if (geo) point(Math.round((e.clientX - $('fan').getBoundingClientRect().left - geo.Lm) / (geo.W - geo.Lm - geo.Rr) * geo.n)); });
+$('fan').addEventListener('pointerleave', unpoint); $('fan').addEventListener('blur', unpoint);
+$('fan').addEventListener('keydown', e => { const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (k && geo) { e.preventDefault(); point($('tip').hidden ? geo.at : geo.at + k); } });
+
+
+/* ---------- Actions ---------- */
+const WORDS = [
+  ['SIP', 'SIP', 'A fixed amount that goes from your bank into a fund every month, automatically.', 'हर महीने बैंक से फंड में अपने आप जाने वाली तय रक़म।'],
+  ['Share fund (index fund)', 'शेयर फंड (इंडेक्स फंड)', 'A fund that buys small pieces of many big companies at once. It can fall a lot in a year.', 'ऐसा फंड जो एक साथ कई बड़ी कंपनियों के छोटे हिस्से ख़रीदता है। किसी साल काफ़ी गिर भी सकता है।'],
+  ['Debt fund', 'डेट फंड', 'A fund that lends money to governments and companies. Steadier than shares, but not guaranteed.', 'ऐसा फंड जो सरकार और कंपनियों को उधार देता है। शेयरों से स्थिर, पर गारंटी नहीं।'],
+  ['FD', 'FD', 'You leave money in a bank for a fixed time at a fixed rate.', 'बैंक में तय समय के लिए तय ब्याज पर रखा पैसा।'],
+  ['EPF and VPF', 'EPF और VPF', 'Retirement savings cut from your salary. VPF is extra that you choose to add.', 'तनख़्वाह से कटने वाली रिटायरमेंट की बचत। VPF वह हिस्सा है जो आप अपनी मर्ज़ी से जोड़ते हैं।'],
+  ['PPF', 'PPF', 'A government savings account for 15 years. The interest is tax-free.', '15 साल का सरकारी बचत खाता। ब्याज पर टैक्स नहीं।'],
+  ['NPS', 'NPS', 'A government-run pension account that invests your money until you retire.', 'सरकारी पेंशन खाता, जो रिटायरमेंट तक आपका पैसा निवेश करता है।'],
+  ['Term life cover', 'टर्म लाइफ़ कवर', 'Simple life insurance. Your family gets the money if you die; you get nothing back if you live.', 'सीधा जीवन बीमा। मृत्यु होने पर परिवार को पैसा मिलता है; जीवित रहने पर कुछ वापस नहीं मिलता।'],
+  ['Tax regime', 'टैक्स व्यवस्था', 'One of two ways to work out income tax. You choose which one to use.', 'आयकर निकालने के दो तरीक़ों में से एक। कौन सा लेना है, यह आप चुनते हैं।'],
+  ['Price rise (inflation)', 'महंगाई', 'How much more the same things cost each year.', 'वही चीज़ें हर साल कितनी महँगी हो जाती हैं।'],
+  ['Direct fund', 'डायरेक्ट फंड', 'A fund bought without an agent, so the yearly fee is lower.', 'बिना एजेंट के ख़रीदा फंड, इसलिए सालाना फ़ीस कम।'],
+  ['Safety fund', 'सेफ़्टी फंड', 'Money kept aside for emergencies. You do not invest it in shares.', 'मुसीबत के लिए अलग रखा पैसा। इसे शेयरों में नहीं लगाते।']
+];
+const METHOD = [
+  ['Each goal is tried 1,000 times with different good and bad years. The monthly amount is the smallest that works in the share of tries you choose.', 'हर लक्ष्य को अच्छे और बुरे सालों के साथ 1,000 बार परखा जाता है। महीने की रक़म वह सबसे छोटी रक़म है जो आपके चुने हिस्से में सफल रहे।'],
+  ['Share funds stop at 30%, 50%, 70% or 80%, depending on your answer about losses, and 10 points lower for business income.', 'शेयर फंड की सीमा 30%, 50%, 70% या 80% है, नुक़सान वाले आपके जवाब के हिसाब से। व्यापार की कमाई पर 10 अंक कम।'],
+  ['Growth is counted after tax: 12.5% plus cess on profit from share funds and gold, and your own rate on interest. Steady retirement savings are counted as half PPF and half bank FD.', 'बढ़त टैक्स के बाद गिनी है: शेयर फंड और सोने के मुनाफ़े पर 12.5% और सेस, और ब्याज पर आपकी अपनी दर। रिटायरमेंट की स्थिर बचत को आधा PPF और आधा बैंक FD माना है।'],
+  ['Monthly PF and NPS money is assumed to grow at 7.5%, below today’s 8.25% EPF rate, because rates can fall over a career.', 'हर महीने के PF और NPS पर 7.5% माना है, जो आज की 8.25% EPF दर से कम है, क्योंकि लंबे समय में दरें घट सकती हैं।'],
+  ['After you retire, your spending rises with prices. A pension stays flat unless you tick that it rises.', 'रिटायरमेंट के बाद ख़र्च महंगाई के साथ बढ़ता है। पेंशन उतनी ही रहती है, जब तक आप न बताएँ कि वह बढ़ती है।'],
+  ['Your yearly raise in savings runs for 15 years. After that, savings rise only with prices.', 'बचत में सालाना बढ़ोतरी 15 साल तक मानी है। उसके बाद बचत सिर्फ़ महंगाई के साथ बढ़ती है।'],
+  ['Yearly ups and downs are set at 20% for share funds, 16% for gold and 2% for steady savings.', 'सालाना उतार-चढ़ाव: शेयर फंड 20%, सोना 16% और स्थिर बचत 2%।']
+];
+const LIMITS = [
+  ['Job loss, illness, property, inheritance or a company pension.', 'नौकरी जाना, बीमारी, ज़मीन-मकान, विरासत या कंपनी की पेंशन।'],
+  ['A higher tax rate later as your pay grows.', 'कमाई बढ़ने पर आगे लगने वाली ऊँची टैक्स दर।'],
+  ['Which funds or shares you already own.', 'आपके पास पहले से कौन से फंड या शेयर हैं।'],
+  ['Tax on profits from selling shares, funds, gold or property. The tax comparison covers salary, business and interest income only.', 'शेयर, फंड, सोना या मकान बेचने के मुनाफ़े पर टैक्स। टैक्स की तुलना में सिर्फ़ तनख़्वाह, व्यापार और ब्याज की आय है।'],
+  ['Live prices. Small savings rates are reviewed every three months, and tax rules in each Budget.', 'ताज़ा भाव। छोटी बचत की दरें हर तीन महीने में और टैक्स के नियम हर बजट में बदल सकते हैं।'],
+  ['Real markets can fall further, and stay down longer, than these trials show.', 'असली बाज़ार इन परीक्षणों से ज़्यादा गिर सकता है और ज़्यादा समय नीचे रह सकता है।']
+];
+function language() {
+  document.documentElement.lang = L('en-IN', 'hi'); $('lang').textContent = L('हिंदी', 'English'); $('lang').lang = L('hi', 'en');
+  for (const el of document.querySelectorAll('[data-hi]')) { el.dataset.en ??= el.textContent; el.textContent = L(el.dataset.en, el.dataset.hi); }
+  $('wordlist').innerHTML = WORDS.map(([a, b, c, d]) => `<div><dt>${L(a, b)}</dt><dd>${L(c, d)}</dd></div>`).join('');
+  $('method').innerHTML = METHOD.map(x => `<li>${tx(x)}</li>`).join(''); $('limits').innerHTML = LIMITS.map(x => `<li>${tx(x)}</li>`).join('');
+  calm();
+  const over = d => NOW > new Date(d[0], d[1], d[2] + 1), day = d => new Date(...d).toLocaleDateString(L('en-IN', 'hi-IN'), { day: 'numeric', month: 'long', year: 'numeric' });
+  const oldTax = over(RULES.taxTo), oldRate = over(RULES.smallSavingsTo);
+  $('stale').hidden = !oldTax && !oldRate;
+  $('stale').firstElementChild.textContent = oldTax ? L(`The tax rules and savings rates here ran to ${day(RULES.taxTo)}. Treat the results as rough until they are updated.`, `यहाँ के टैक्स नियम और बचत की दरें ${day(RULES.taxTo)} तक की थीं। अपडेट होने तक नतीजों को मोटा अंदाज़ा मानें।`) : oldRate ? L(`PPF, Sukanya, NSC and senior citizen rates here were for up to ${day(RULES.smallSavingsTo)}. Check the current rates before you rely on them.`, `यहाँ PPF, सुकन्या, NSC और सीनियर सिटीज़न की दरें ${day(RULES.smallSavingsTo)} तक की हैं। भरोसा करने से पहले मौजूदा दरें देख लें।`) : '';
+  const asOf = new Date(...RULES.asOf).toLocaleDateString(L('en-IN', 'hi-IN'), { day: 'numeric', month: 'long', year: 'numeric' });
+  $('asof').textContent = L(`Where the rates and rules come from (checked ${asOf})`, `दरें और नियम कहाँ से लिए (${asOf} को जाँचे)`);
+}
+const all = () => { language(); drawInputs(); update(); $('undo').disabled = !past.length; };
+addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const { preset, tab, act, i } = b.dataset;
+  if (preset) { mark(); S = fresh(preset); if (preset === 'mine') S.profile.gross = guessGross(S.profile); all(); if (preset === 'mine') { $('numbers').scrollIntoView(); $('profile-age').focus({ preventScroll: true }); $('profile-age').select(); } else document.querySelector(`[data-preset="${preset}"]`).focus(); }
+  else if (tab) { S.sel = tab; update(); document.querySelector(`[data-tab="${CSS.escape(tab)}"]`)?.focus(); }
+  else if (act) { mark(); if (S.preset !== 'mine') S.preset = null; const g = S.goals, n = +i; if (act === 'del') g.splice(n, 1); else { const j = act === 'up' ? n - 1 : n + 1;[g[n], g[j]] = [g[j], g[n]]; } all(); }
+});
+$('lang').addEventListener('click', () => { S.lang = L('hi', 'en'); try { localStorage.setItem('rupee-lang', S.lang); } catch {} all(); });
+$('undo').addEventListener('click', () => { if (past.length) { const lang = S.lang; S = JSON.parse(past.pop()); S.lang = lang; all(); } });
+let armed;
+const calm = () => { clearTimeout(armed); armed = 0; $('clear').textContent = L('Clear my answers', 'मेरी जानकारी मिटाएँ'); };
+$('clear').addEventListener('click', () => {
+  if (!armed) { $('clear').textContent = L('Tap again to clear everything', 'सब मिटाने के लिए फिर दबाएँ'); armed = setTimeout(calm, 4000); return; }
+  try { localStorage.removeItem(KEY); } catch {}
+  past = []; S = fresh('family'); all(); $('presets').scrollLeft = 0; scrollTo(0, 0);
+});
+$('add').addEventListener('click', () => { mark(); const id = 'g' + Date.now().toString(36); S.goals.push(goal(id, 'fresh', 5e5, 5, 6, 0)); if (S.preset !== 'mine') S.preset = null; S.sel = id; all(); const el = $(`g${S.goals.length - 1}-name`); el.focus(); el.select(); });
+$('copy').addEventListener('click', async () => {
+  const txt = [L('Rupee plan', 'रुपया प्लान') + ', ' + NOW.toLocaleDateString(L('en-IN', 'hi-IN'), { day: 'numeric', month: 'long', year: 'numeric' }), finding() + L('.', '।'), '', L('Order to follow:', 'क्रम:'), ...steps().map(s => `- ${s.when}: ${s.title}${s.amt ? ` (${s.amt})` : ''}${L('.', '।')} ${s.body}`), '', ...(R.goals.length ? [L('Goals:', 'लक्ष्य:'), ...R.goals.map(g => `- ${gname(g)}: ${L(`${rs(g.give)} a month`, `हर महीने ${rs(g.give)}`)}${g.short && Number.isFinite(g.need) ? L(`, needs ${rs(g.need)}`, `, चाहिए ${rs(g.need)}`) : ''}; ${L('share funds', 'शेयर फंड')} ${Math.round(g.mix.eq)}%, ${L('steady savings', 'स्थिर बचत')} ${Math.round(g.mix.debt)}%, ${L('gold', 'सोना')} ${Math.round(g.mix.gold)}%`), ''] : []), $('taxhead').textContent + L('.', '।'), L('From a free learning tool. Not investment advice.', 'सीखने के मुफ़्त साधन से। निवेश की सलाह नहीं।')].join('\n');
+  let ok = true; try { await navigator.clipboard.writeText(txt); } catch { ok = false; }
+  $('copy').textContent = ok ? L('Copied', 'कॉपी हो गया') : L('Copy was blocked', 'कॉपी नहीं हो सका'); setTimeout(() => { $('copy').textContent = L('Copy plan', 'प्लान कॉपी करें'); }, 1800);
+});
+
+const SRC = [["Income tax slabs, rebate and deductions: Income-tax Bill 2025 as passed", "https://prsindia.org/files/bills_acts/bills_parliament/2025/Bill_as_passed_by_LS_Income_Tax_(No.2)_Bill.pdf"],
+  ["Income tax rates and surcharge, 2026-27", "https://taxguru.in/income-tax/income-tax-rates-ay-2026-27-ay-2027-28.html"],
+  ["Gold ETF taxation, 2026-27", "https://taxguru.in/income-tax/gold-etf-gold-mutual-fund-physical-gold-taxed-tax-year-2026-27.html"],
+  ["Small savings rates, October to December 2026: Finance Ministry", "https://dea.gov.in/files/budget_division_documents/R.pdf"],
+  ["Sukanya Samriddhi rules: National Savings Institute", "https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=171"],
+  ["EPF rate of 8.25%, 2025-26", "https://www.newsonair.gov.in/union-minister-dr-mansukh-mandaviya-chairs-239th-meeting-of-cbt-epf-in-new-delhi"],
+  ["FD rates: State Bank of India", "https://sbi.bank.in/web/interest-rates/deposit-rates/retail-domestic-term-deposits"],
+  ["Inflation of 6.17%, November 2026: Statistics Ministry", "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1797244360891_8394876e-f412-48b4-b0b5-0ebbf643aa45_Press_Release_of_CPI_for_November_2026.pdf"],
+  ["Inflation forecast of 5.3%, 2026-27: Reserve Bank of India", "https://rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64220"],
+  ["Nifty 50 returns and swings: NSE factsheet", "https://archives.nseindia.com/content/indices/ind_nifty50.pdf"],
+  ["Nifty 50 over rolling 10 and 15 years: FundsIndia", "https://fundsindia.com/blog/wp-content/uploads/2026/02/202602-FundsIndia-Wealth-Conversations.pdf"],
+  ["NPS withdrawal rules: NPS Trust", "https://npstrust.org.in/sites/default/files/act-and-regulations-documents/exits-and-withdrawals-under-the-national-pension-system-regulations-2015-last-amended-on-16-december-2025.pdf"],
+  ["Futures and options losses, 2025-26: SEBI study", "https://www.sebi.gov.in/sebi_data/attachdocs/aug-2026/1787233506209.pdf"]];
+$('src').innerHTML = SRC.map(([t, u]) => `<li><a href="${u}">${t}</a></li>`).join('');
+
+
+const ro = new ResizeObserver(() => R && draw());
+const start = d => { S = d?.S || load() || fresh('family'); past = d?.past || []; try { const l = localStorage.getItem('rupee-lang'); if (l) S.lang = l; } catch {} all(); ro.observe($('fan')); };
+const hot = window.claude?.hot; hot?.snapshot?.(() => ({ S, past: past.slice(-10) }));
+if (hot?.ready) hot.ready(start); else start(hot?.data);
+}
+</script>
+</body>
+</html>
