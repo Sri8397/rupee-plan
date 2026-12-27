@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: rupee-plan
+    runtime: static
+    repo: https://github.com/Sri8397/rupee-plan
+    branch: main
+    staticPublishPath: ./
